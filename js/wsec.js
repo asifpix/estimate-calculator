@@ -26,6 +26,8 @@ var promocodeV = "weekend4weekday";
 
 var sundaySurchargeForFoodFlag = 0;
 
+var NetPrice = 0;
+
 //</script>
 
 function promocodeDiscountedPriceF() {
@@ -38,8 +40,7 @@ function promocodeDiscountedPriceF() {
 
 		$("#price span").text(totalPriceDiscountG);
 
-		document.getElementById("total-price-e-h").value =
-			"$" + totalPriceDiscountG;
+		document.getElementById("total-price-e-h").value = totalPriceDiscountG;
 
 		document.getElementById("promocode-total-price-h").value = promocodeV;
 
@@ -52,7 +53,7 @@ function promocodeDiscountedPriceF() {
 
 		$("#price span").text(totalPrice);
 
-		document.getElementById("total-price-e-h").value = "$" + totalPriceG;
+		document.getElementById("total-price-e-h").value = totalPriceG;
 
 		document.getElementById("promocode-total-price-h").value = "None";
 
@@ -65,7 +66,7 @@ function promocodeDiscountedPriceF() {
 
 		$("#price span").text(totalPrice);
 
-		document.getElementById("total-price-e-h").value = "$" + totalPriceG;
+		document.getElementById("total-price-e-h").value = totalPriceG;
 
 		document.getElementById("promocode-total-price-h").value = "None";
 
@@ -146,7 +147,6 @@ $(document).ready(function () {
 		if ($(this).attr("id") == "full-wedding") {
 			$("#ceremony-only-container").hide();
 			$("#ceremony-reception-container").show();
-			// $("#reception-type-container").show();
 			$("#cocktail-hour-container").show();
 
 			document.getElementById("venue-price-h").value =
@@ -768,8 +768,9 @@ $(document).ready(function () {
 			document.getElementById("adults").value = "";
 			document.getElementById("children").value = "";
 
-			document.getElementById("st-reception-type-lbl").innerHTML = "Feasting";
-			document.getElementById("reception-type-h").value = "Feasting";
+			document.getElementById("st-reception-type-lbl").innerHTML =
+				"Shared Dining";
+			document.getElementById("reception-type-h").value = "Shared Dining";
 
 			document.getElementById("buffet").value = 0;
 			document.getElementById("canapes").value = 0;
@@ -1025,12 +1026,8 @@ $(document).ready(function () {
 		}
 	});
 });
-//</script>
-
-//<script>
 
 var oscheckboxText = "";
-//<script>
 $(document).ready(function () {
 	$('input[type="checkbox"]').click(function () {
 		if ($(this).attr("id") == "byo-alcohol") {
@@ -1041,17 +1038,11 @@ $(document).ready(function () {
 			$("#byo-alcohol-container").show();
 
 			$("#o-ao-none").prop("checked", false);
-
-			//$("#total-an").animate({width: "130px"}, 100);
-			//$("#total-an").animate({width: "80px"}, 100);
 		} else {
 			//$('#videography-services-container').hide();
 		}
 	});
 });
-//</script>
-
-//<script>
 
 var oscheckboxText = "";
 var mc_oscheckboxText = "";
@@ -1076,9 +1067,6 @@ function seltdAdOchoices() {
 	document.getElementById("optional-addon-h").value = oscheckboxText;
 }
 
-//</script>
-
-//<script>
 $(document).ready(function () {
 	$('input[type="checkbox"]').click(function () {
 		if ($(this).attr("id") == "o-ao-none") {
@@ -1104,6 +1092,33 @@ $(document).ready(function () {
 			$("#wedding-rehearsal").prop("checked", false);
 			$("#tea-and-coffee").prop("checked", false);
 			$("#3d-styling-tool").prop("checked", false);
+			$("#audio-guest-book").prop("checked", false);
+			$("#house-dj").prop("checked", false);
+			$("#furniture-comfort-package").prop("checked", false);
+			$("#content-creator").prop("checked", false);
+			$("#on-day-music-coordinator").prop("checked", false);
+
+			$("#os-photobooth-price-h").val("-");
+			$("#os-champagne-tower-price-h").val("-");
+			$("#os-wedding-rehearsal-price-h").val("-");
+			$("#os-tea-and-coffee-price-h").val("-");
+			$("#os-3d-styling-tool-price-h").val("-");
+			$("#os-audio-guest-book-price-h").val("-");
+			$("#os-house-dj-price-h").val("-");
+			$("#os-furniture-comfort-package-price-h").val("-");
+			$("#os-content-creator-price-h").val("-");
+			$("#os-on-day-music-coordinator-price-h").val("-");
+
+			$("#st-os-photobooth-price").html("-");
+			$("#st-os-champagne-tower-price").html("-");
+			$("#st-os-wedding-rehearsal-price").html("-");
+			$("#st-os-tea-and-coffee-price").html("-");
+			$("#st-os-3d-styling-tool-price").html("-");
+			$("#st-os-audio-guest-book-price").html("-");
+			$("#st-os-house-dj-price").html("-");
+			$("#st-os-furniture-comfort-package-price").html("-");
+			$("#st-os-content-creator-price").html("-");
+			$("#st-os-on-day-music-coordinator-price").html("-");
 
 			oscheckboxText = " ";
 		} else {
@@ -1398,9 +1413,7 @@ $(document).ready(function () {
 		}
 	});
 });
-//</script>
 
-//<script>
 $(document).ready(function () {
 	$('input[type="checkbox"]').click(function () {
 		if ($(this).attr("id") == "wedding-rehearsal") {
@@ -1456,27 +1469,152 @@ $(document).ready(function () {
 		}
 	});
 });
-//</script>
 
-//<script>
+$(document).ready(function () {
+	$('input[type="checkbox"]').click(function () {
+		if ($(this).attr("id") == "audio-guest-book") {
+			//$('#wedding-rehearsal').click(function() {
+			if ($(this).is(":checked")) {
+				wedding_rehearsal_oscheckboxText =
+					"Audio Guest Book: $" +
+					document.getElementById("audio-guest-book").value +
+					", ";
+				seltdAdOchoices();
+				document.getElementById("st-os-audio-guest-book-price").innerHTML =
+					"$" + document.getElementById("audio-guest-book").value;
+				document.getElementById("os-audio-guest-book-price-h").value =
+					"$" + document.getElementById("audio-guest-book").value;
+			} else {
+				wedding_rehearsal_oscheckboxText = "";
+				seltdAdOchoices();
+				document.getElementById("st-os-audio-guest-book-price").innerHTML = "-";
+				document.getElementById("os-audio-guest-book-price-h").value = "-";
+			}
+
+			$("#byo-alcohol-container").show();
+			$("#o-ao-none").prop("checked", false);
+		}
+	});
+});
+
+$(document).ready(function () {
+	$('input[type="checkbox"]').click(function () {
+		if ($(this).attr("id") == "house-dj") {
+			//$('#wedding-rehearsal').click(function() {
+			if ($(this).is(":checked")) {
+				seltdAdOchoices();
+				document.getElementById("st-os-house-dj-price").innerHTML =
+					"$" + document.getElementById("house-dj").value;
+				document.getElementById("os-house-dj-price-h").value =
+					"$" + document.getElementById("house-dj").value;
+			} else {
+				wedding_rehearsal_oscheckboxText = "";
+				seltdAdOchoices();
+				document.getElementById("st-os-house-dj-price").innerHTML = "-";
+				document.getElementById("os-house-dj-price-h").value = "-";
+			}
+
+			$("#byo-alcohol-container").show();
+			$("#o-ao-none").prop("checked", false);
+		}
+	});
+});
+$(document).ready(function () {
+	$('input[type="checkbox"]').click(function () {
+		if ($(this).attr("id") == "furniture-comfort-package") {
+			//$('#wedding-rehearsal').click(function() {
+			if ($(this).is(":checked")) {
+				seltdAdOchoices();
+				document.getElementById(
+					"st-os-furniture-comfort-package-price",
+				).innerHTML =
+					"$" + document.getElementById("furniture-comfort-package").value;
+				document.getElementById("os-furniture-comfort-package-price-h").value =
+					"$" + document.getElementById("furniture-comfort-package").value;
+			} else {
+				wedding_rehearsal_oscheckboxText = "";
+				seltdAdOchoices();
+				document.getElementById(
+					"st-os-furniture-comfort-package-price",
+				).innerHTML = "-";
+				document.getElementById("os-furniture-comfort-package-price-h").value =
+					"-";
+			}
+
+			$("#byo-alcohol-container").show();
+			$("#o-ao-none").prop("checked", false);
+		}
+	});
+});
+$(document).ready(function () {
+	$('input[type="checkbox"]').click(function () {
+		if ($(this).attr("id") == "content-creator") {
+			//$('#wedding-rehearsal').click(function() {
+			if ($(this).is(":checked")) {
+				seltdAdOchoices();
+				document.getElementById("st-os-content-creator-price").innerHTML =
+					"$" + document.getElementById("content-creator").value;
+				document.getElementById("os-content-creator-price-h").value =
+					"$" + document.getElementById("content-creator").value;
+			} else {
+				wedding_rehearsal_oscheckboxText = "";
+				seltdAdOchoices();
+				document.getElementById("st-os-content-creator-price").innerHTML = "-";
+				document.getElementById("os-content-creator-price-h").value = "-";
+			}
+
+			$("#byo-alcohol-container").show();
+			$("#o-ao-none").prop("checked", false);
+		}
+	});
+});
+
+$(document).ready(function () {
+	$('input[type="checkbox"]').click(function () {
+		if ($(this).attr("id") == "on-day-music-coordinator") {
+			//$('#wedding-rehearsal').click(function() {
+			if ($(this).is(":checked")) {
+				seltdAdOchoices();
+				document.getElementById(
+					"st-os-on-day-music-coordinator-price",
+				).innerHTML =
+					"$" + document.getElementById("on-day-music-coordinator").value;
+				document.getElementById("os-on-day-music-coordinator-price-h").value =
+					"$" + document.getElementById("on-day-music-coordinator").value;
+			} else {
+				wedding_rehearsal_oscheckboxText = "";
+				seltdAdOchoices();
+				document.getElementById(
+					"st-os-on-day-music-coordinator-price",
+				).innerHTML = "-";
+				document.getElementById("os-on-day-music-coordinator-price-h").value =
+					"-";
+			}
+
+			$("#byo-alcohol-container").show();
+			$("#o-ao-none").prop("checked", false);
+		}
+	});
+});
+
 $(document).ready(function () {
 	$('input[type="checkbox"]').click(function () {
 		if ($(this).attr("id") == "tea-and-coffee") {
 			//$('#tea-and-coffee').click(function() {
 			if ($(this).is(":checked")) {
 				tea_and_coffeel_oscheckboxText =
-					"Tea and Coffee: $" + 5 * no_of_adultG + ", ";
+					"Tea and Coffee: $" + 3 * no_of_adultG + ", ";
 				seltdAdOchoices();
-				document.getElementById("st-os-tea-and-coffeel-price").innerHTML =
-					"$" + 5 * no_of_adultG;
+				document.getElementById("st-os-tea-and-coffee-price").innerHTML =
+					"$" + 3 * no_of_adultG;
 				document.getElementById("os-tea-and-coffee-price-h").value =
-					"$" + 5 * no_of_adultG;
+					"$" + 3 * no_of_adultG;
 
 				teaAndCoffeeFlag = 1;
 			} else {
 				tea_and_coffeel_oscheckboxText = "";
 				seltdAdOchoices();
-				document.getElementById("st-os-tea-and-coffeel-price").innerHTML = "-";
+				document.getElementById("st-os-tea-and-coffee-price").innerHTML = "-";
 				document.getElementById("os-tea-and-coffee-price-h").value = "-";
 
 				teaAndCoffeeFlag = 2;
@@ -1484,9 +1622,9 @@ $(document).ready(function () {
 
 			//});
 
-			document.getElementById("tea-and-coffee").value = 5 * no_of_adultG;
+			document.getElementById("tea-and-coffee").value = 3 * no_of_adultG;
 			document.getElementById("optional-addon-teancofee-price-h").value =
-				5 * no_of_adultG;
+				3 * no_of_adultG;
 
 			$("#byo-alcohol-container").show();
 			$("#o-ao-none").prop("checked", false);
@@ -2357,9 +2495,25 @@ $(document).ready(function () {
 		}
 	});
 });
-//</script>
 
-//<script>
+// $(document).ready(function () {
+// 	$(
+// 		'input[name="videography-services"], input[name="photography-services"]',
+// 	).on("change", function () {
+// 		let videoVal = $('input[name="videography-services"]:checked').val();
+// 		let photoVal = $('input[name="photography-services"]:checked').val();
+
+// 		// Convert to number (important since values are strings)
+// 		videoVal = parseInt(videoVal || 0);
+// 		photoVal = parseInt(photoVal || 0);
+
+// 		// Check if any selected option is NOT "no" (value 0)
+// 		if (videoVal > 0 || photoVal > 0) {
+// 			console.log("User selected a paid service");
+// 		}
+// 	});
+// });
+
 $(document).ready(function () {
 	$('input[type="radio"]').click(function () {
 		if ($(this).attr("id") == "free-videography") {
@@ -2372,36 +2526,15 @@ $(document).ready(function () {
 				"$" + document.getElementById("free-videography").value;
 
 			document.getElementById("st-videography-option-lbl").innerHTML =
-				"Free Videographer";
-			document.getElementById("videography-h").value = "Free Videographer";
-
-			///
-			/*               
-                                     
-             let upto = 3500;
-            let counts = setInterval(updated, 1);
-
-            function updated() {
-            let count = document.getElementById("counter");
-            count.innerHTML = ++upto;
-            if (upto === totalPriceG) {
-                clearInterval(counts);
-            }
-           } 
-           
-           
-            */
+				"6-Hour Videography";
+			document.getElementById("videography-h").value = "6-Hour Videography";
 			PtotalPriceG = totalPriceG;
-
-			///
 		} else {
 			//$('#photography-services-container').hide();
 		}
 	});
 });
-//</script>
 
-//<script>
 $(document).ready(function () {
 	$('input[type="radio"]').click(function () {
 		if ($(this).attr("id") == "no-photography") {
@@ -2535,7 +2668,7 @@ $(document).ready(function () {
 				"10-Hour Photography";
 			document.getElementById("photography-h").value = "10-Hour Photography";
 
-			countanm();
+			// countanm();
 
 			///
 			//totalPriceG
@@ -2678,8 +2811,11 @@ document.getElementById("tt").innerHTML = daysDiff;
 	//const firstDate = document.getElementById("deposit_date").value;
 	//const secondDate = document.getElementById("wedding_date").value;
 
-	const secondDate = new Date(wd);
-	const firstDate = new Date(dd);
+	// const secondDate = new Date(wd);
+	// const firstDate = new Date(dd);
+
+	const secondDate = new Date(wd + "T00:00:00");
+	const firstDate = new Date(dd + "T00:00:00");
 
 	const firstDateInMs = firstDate.getTime();
 	const secondDateInMs = secondDate.getTime();
@@ -2692,22 +2828,37 @@ document.getElementById("tt").innerHTML = daysDiff;
 
 	//document.getElementById("tt").innerHTML = daysDiff;
 
+	// netAmountWithoutCleaningCharge = parseInt($("#gt-price-e-h").val());
+	// cleaningCharge = parseInt($("#cleaning-charge-e-h").val());
+	netAmountWithoutCleaningCharge = parseInt($("#gt-price-e-h").val(), 10) || 0;
+	// cleaningCharge = parseInt($("#cleaning-charge-e-h").val(), 10) || 0;
+	// netAmount = netAmountWithoutCleaningCharge + cleaningCharge;
+	// netAmount = netAmountWithoutCleaningCharge;
+
+	blackFridayDiscount = parseInt($("#discount-price-e-h").val(), 10) || 0;
+
 	const weekly = Math.floor(daysDiff / 7);
 	const remdayforweekly = daysDiff % 7;
-	const weeklyplan = (totalPriceG * 1 - depoitamountg * 1) / (weekly * 1);
+	// const weeklyplan = (netAmount * 1 - depoitamountg * 1) / (weekly * 1);
+	const weeklyplan =
+		(blackFridayDiscount * 1 - depoitamountg * 1) / (weekly * 1);
 	//const weeklyplan = ((totalPriceG*1) - (50*1))/(weekly*1);
 	const weeklyplan2d = parseFloat(weeklyplan).toFixed(2);
 
 	const fortnightly = Math.floor(daysDiff / 14);
 	const remdayforfortnightly = daysDiff % 14;
-	const fortlyplan = (totalPriceG * 1 - depoitamountg * 1) / (fortnightly * 1);
+	// const fortlyplan = (netAmount * 1 - depoitamountg * 1) / (fortnightly * 1);
+	const fortlyplan =
+		(blackFridayDiscount * 1 - depoitamountg * 1) / (fortnightly * 1);
 	//const fortlyplan = ((totalPriceG*1) - (50*1))/(fortnightly*1);
 	const fortlyplan2d = parseFloat(fortlyplan).toFixed(2);
 
 	const monthly = Math.floor(daysDiff / 30);
 	const remdayformonthly = daysDiff % 30;
 	//alert("The variable named depoitamountg has value:  " + depoitamountg);
-	const monthlyplan = (totalPriceG * 1 - depoitamountg * 1) / (monthly * 1);
+	// const monthlyplan = (netAmount * 1 - depoitamountg * 1) / (monthly * 1);
+	const monthlyplan =
+		(blackFridayDiscount * 1 - depoitamountg * 1) / (monthly * 1);
 	//const monthlyplan = ((totalPriceG*1) - (50*1))/(monthly*1);
 	const monthlyplan2d = parseFloat(monthlyplan).toFixed(2);
 
@@ -2744,9 +2895,39 @@ document.getElementById("tt").innerHTML = daysDiff;
 	document.getElementById("st-monthly-plan").innerHTML = "$" + monthlyplan2d;
 	document.getElementById("monthly-plan-h").value = "$" + monthlyplan2d;
 
-	document.getElementById("total-price-e-h").value = "$" + totalPriceG;
+	document.getElementById("total-price-e-h").value = totalPriceG;
 
 	document.getElementById("total-price2-e-h").value = "$" + totalPrice2G;
+
+	const discoutnElement = document.getElementById("discount-element");
+	const grandTotalElement = document.getElementById("grant-total-element");
+	let discountAmount;
+
+	let videoVal = $('input[name="videography-services"]:checked').val();
+	let photoVal = $('input[name="photography-services"]:checked').val();
+
+	// Convert to number (important since values are strings)
+	videoVal = parseInt(videoVal || 0);
+	photoVal = parseInt(photoVal || 0);
+
+	// Check if any selected option is NOT "no" (value 0)
+	if (videoVal > 0 || photoVal > 0) {
+		// console.log("User selected Photgraphy or Videography service");
+		afterDiscount = totalPriceG - 0;
+		discoutnElement.innerHTML = "0";
+		// grandTotalElement.innerHTML = afterDiscount + cleaningCharge;
+		grandTotalElement.innerHTML = afterDiscount;
+		document.getElementById("discount-price-e-h").value = 0;
+		// document.getElementById("gt-price-e-h").value = afterDiscount + cleaningCharge;
+		document.getElementById("gt-price-e-h").value = afterDiscount;
+	} else {
+		discoutnElement.innerHTML = 0;
+		document.getElementById("discount-price-e-h").value = 0;
+		// grandTotalElement.innerHTML = totalPriceG + cleaningCharge;
+		grandTotalElement.innerHTML = totalPriceG;
+		// document.getElementById("gt-price-e-h").value = totalPriceG + cleaningCharge;
+		document.getElementById("gt-price-e-h").value = totalPriceG;
+	}
 }
 
 //</script>
@@ -2758,7 +2939,6 @@ var reception_type_adult_price = 0;
 var reception_type_children_price = 0;
 var reception_type_infant_price = 0;
 
-//<script>
 function totalGuestf() {
 	noOfAdult = document.getElementById("adults").value;
 	noOfChildren = document.getElementById("children").value;
@@ -2768,10 +2948,10 @@ function totalGuestf() {
 	no_of_adultG = noOfAdult;
 
 	if (teaAndCoffeeFlag == 1) {
-		document.getElementById("st-os-tea-and-coffeel-price").innerHTML =
-			"$" + 5 * no_of_adultG;
+		document.getElementById("st-os-tea-and-coffee-price").innerHTML =
+			"$" + 3 * no_of_adultG;
 		document.getElementById("os-tea-and-coffee-price-h").value =
-			"$" + 5 * no_of_adultG;
+			"$" + 3 * no_of_adultG;
 	}
 
 	if (byoAlcoholFlag == 1) {
@@ -2809,22 +2989,16 @@ function totalGuestf() {
 	}
 
 	document.getElementById("total-g").innerHTML = totalNoGuest;
-	//document.getElementById("st-total-guest").innerHTML = "Adult: "+noOfAdult+" Children: "+noOfChildren+" Infant: "+noOfInfant+" Total: "+totalNoGuest;
 	document.getElementById("total-guest-h").value = totalNoGuest;
 
 	document.getElementById("st-total-guest").innerHTML = totalNoGuest;
 
-	//var buffet = document.getElementById("buffet").checked;
-	//var canapes = document.getElementById("canapes").checked;
-	//var feasting = document.getElementById("feasting").checked;
-	//var finedining = document.getElementById("fine-dining").checked;
-	//var custommenuprice = document.getElementById("custom-menu").checked;
-
 	if (buffet == true) {
+		// console.log("Buffet is selected");
 		if (oneOrTwoCuisineFlag == 1) {
-			buffettp = noOfAdult * 65 + noOfChildren * 30;
+			buffettp = noOfAdult * 65 + noOfChildren * 35;
 			if (sundaySurchargeForFoodFlag == 1) {
-				buffettp = buffettp * 1 + noOfAdult * 10;
+				buffettp = buffettp * 1 + noOfAdult * 5;
 			}
 		}
 
@@ -2849,7 +3023,7 @@ function totalGuestf() {
 			reception_type_adult_price = noOfAdult * 65;
 			if (sundaySurchargeForFoodFlag == 1) {
 				reception_type_adult_price =
-					reception_type_adult_price * 1 + noOfAdult * 10;
+					reception_type_adult_price * 1 + noOfAdult * 5;
 			}
 		}
 
@@ -2864,7 +3038,7 @@ function totalGuestf() {
 		document.getElementById("st-reception-type-adult-price").innerHTML =
 			"$" + reception_type_adult_price;
 
-		reception_type_children_price = noOfChildren * 30;
+		reception_type_children_price = noOfChildren * 35;
 		document.getElementById("st-reception-type-children-price").innerHTML =
 			"$" + reception_type_children_price;
 
@@ -2886,9 +3060,9 @@ function totalGuestf() {
 	}
 
 	if (canapes == true) {
-		canapestp = noOfAdult * 90 + noOfChildren * 30 + 600;
+		canapestp = noOfAdult * 90 + noOfChildren * 35 + 600;
 		if (sundaySurchargeForFoodFlag == 1) {
-			canapestp = canapestp * 1 + noOfAdult * 10;
+			canapestp = canapestp * 1 + noOfAdult * 5;
 		}
 		document.getElementById("canapes").value = canapestp;
 		document.getElementById("st-reception-type-price").innerHTML =
@@ -2898,13 +3072,13 @@ function totalGuestf() {
 		reception_type_adult_price = noOfAdult * 90;
 		if (sundaySurchargeForFoodFlag == 1) {
 			reception_type_adult_price =
-				reception_type_adult_price * 1 + noOfAdult * 10;
+				reception_type_adult_price * 1 + noOfAdult * 5;
 		}
 
 		document.getElementById("st-reception-type-adult-price").innerHTML =
 			"$" + reception_type_adult_price;
 
-		reception_type_children_price = noOfChildren * 30;
+		reception_type_children_price = noOfChildren * 35;
 		document.getElementById("st-reception-type-children-price").innerHTML =
 			"$" + reception_type_children_price;
 
@@ -2927,9 +3101,9 @@ function totalGuestf() {
 
 	if (feasting == true) {
 		//alert("Hello! I am an alert box!!");
-		feastingtp = noOfAdult * 105 + noOfChildren * 30;
+		feastingtp = noOfAdult * 110 + noOfChildren * 35;
 		if (sundaySurchargeForFoodFlag == 1) {
-			feastingtp = feastingtp * 1 + noOfAdult * 10;
+			feastingtp = feastingtp * 1 + noOfAdult * 5;
 		}
 
 		document.getElementById("feasting").value = feastingtp;
@@ -2939,16 +3113,16 @@ function totalGuestf() {
 
 		///
 
-		reception_type_adult_price = noOfAdult * 105;
+		reception_type_adult_price = noOfAdult * 110;
 		if (sundaySurchargeForFoodFlag == 1) {
 			reception_type_adult_price =
-				reception_type_adult_price * 1 + noOfAdult * 10;
+				reception_type_adult_price * 1 + noOfAdult * 5;
 		}
 
 		document.getElementById("st-reception-type-adult-price").innerHTML =
 			"$" + reception_type_adult_price;
 
-		reception_type_children_price = noOfChildren * 30;
+		reception_type_children_price = noOfChildren * 35;
 		document.getElementById("st-reception-type-children-price").innerHTML =
 			"$" + reception_type_children_price;
 
@@ -2967,29 +3141,6 @@ function totalGuestf() {
 			"$" + reception_type_children_price;
 		document.getElementById("total-reception-infant-price-h").value =
 			"$" + reception_type_infant_price;
-
-		///
-
-		////
-
-		/*
-          
-                  let upto = 3400;
-            let counts = setInterval(updated, 1);
-
-            function updated() {
-            let count = document.getElementById("counter");
-            count.innerHTML = ++upto;
-            if (upto === 3500) {
-                clearInterval(counts);
-            }
-           }  
-           
-           
-           
-            */
-
-		/////
 	}
 
 	///////////////
@@ -3037,22 +3188,19 @@ document.getElementById("total-reception-infant-price-h").value = "$"+reception_
       } 
       
   */
-	//////////
-
-	/////////////////////////
 
 	if (finedining == true) {
 		if (homeOrPremiumFineDiningFlag == 1) {
-			finediningtp = noOfAdult * 115 + noOfChildren * 30;
+			finediningtp = noOfAdult * 120 + noOfChildren * 35;
 			if (sundaySurchargeForFoodFlag == 1) {
-				finediningtp = finediningtp * 1 + noOfAdult * 10;
+				finediningtp = finediningtp * 1 + noOfAdult * 5;
 			}
 		}
 
 		if (homeOrPremiumFineDiningFlag == 2) {
-			finediningtp = noOfAdult * 135 + noOfChildren * 30;
+			finediningtp = noOfAdult * 140 + noOfChildren * 35;
 			if (sundaySurchargeForFoodFlag == 1) {
-				finediningtp = finediningtp * 1 + noOfAdult * 10;
+				finediningtp = finediningtp * 1 + noOfAdult * 5;
 			}
 		}
 
@@ -3062,28 +3210,26 @@ document.getElementById("total-reception-infant-price-h").value = "$"+reception_
 		document.getElementById("total-reception-price-h").value =
 			"$" + finediningtp;
 
-		///
-
 		if (homeOrPremiumFineDiningFlag == 1) {
-			reception_type_adult_price = noOfAdult * 115;
+			reception_type_adult_price = noOfAdult * 120;
 			if (sundaySurchargeForFoodFlag == 1) {
 				reception_type_adult_price =
-					reception_type_adult_price * 1 + noOfAdult * 10;
+					reception_type_adult_price * 1 + noOfAdult * 5;
 			}
 		}
 
 		if (homeOrPremiumFineDiningFlag == 2) {
-			reception_type_adult_price = noOfAdult * 135;
+			reception_type_adult_price = noOfAdult * 140;
 			if (sundaySurchargeForFoodFlag == 1) {
 				reception_type_adult_price =
-					reception_type_adult_price * 1 + noOfAdult * 10;
+					reception_type_adult_price * 1 + noOfAdult * 5;
 			}
 		}
 
 		document.getElementById("st-reception-type-adult-price").innerHTML =
 			"$" + reception_type_adult_price;
 
-		reception_type_children_price = noOfChildren * 30;
+		reception_type_children_price = noOfChildren * 35;
 		document.getElementById("st-reception-type-children-price").innerHTML =
 			"$" + reception_type_children_price;
 
@@ -3102,16 +3248,12 @@ document.getElementById("total-reception-infant-price-h").value = "$"+reception_
 			"$" + reception_type_children_price;
 		document.getElementById("total-reception-infant-price-h").value =
 			"$" + reception_type_infant_price;
-
-		///
 	}
-
-	////////////////////
 
 	if (custommenuprice == true) {
 		//alert("Hello! I am an alert box!!");
 
-		custom_menu_p = noOfAdult * customMenuPricev + noOfChildren * 30;
+		custom_menu_p = noOfAdult * customMenuPricev + noOfChildren * 35;
 		document.getElementById("custom-menu").value = custom_menu_p;
 		document.getElementById("st-reception-type-price").innerHTML =
 			"$" + custom_menu_p;
@@ -3124,7 +3266,7 @@ document.getElementById("total-reception-infant-price-h").value = "$"+reception_
 		document.getElementById("st-reception-type-adult-price").innerHTML =
 			"$" + reception_type_adult_price2;
 
-		reception_type_children_price2 = noOfChildren * 30;
+		reception_type_children_price2 = noOfChildren * 35;
 		document.getElementById("st-reception-type-children-price").innerHTML =
 			"$" + reception_type_children_price2;
 
@@ -3157,33 +3299,18 @@ document.getElementById("total-reception-infant-price-h").value = "$"+reception_
 	var event_grazing = document.getElementById("event-style-grazing").checked;
 	var cocktail_canapes = document.getElementById("cocktail-canapes").checked;
 
-	// DEBUG
-	console.log("DEBUG Cocktail Hour:");
-	console.log(
-		"  total_guest_G =",
-		total_guest_G,
-		"type:",
-		typeof total_guest_G,
-	);
-	console.log("  cocktail_canapes checked =", cocktail_canapes);
-	console.log("  artisan_cheese checked =", artisan_cheese);
-	console.log("  laneway_grazing checked =", laneway_grazing);
-	console.log("  event_grazing checked =", event_grazing);
-
 	if (artisan_cheese == true) {
 		if (total_guest_G > 0) {
-			cocktail_hour_p = total_guest_G * 13;
+			cocktail_hour_p = total_guest_G * 12;
 			document.getElementById("artisan-cheese-platters").value =
 				cocktail_hour_p;
 			document.getElementById("st-cocktail-hour-price").innerHTML =
 				"$" + cocktail_hour_p;
 			document.getElementById("cocktail-hour-price-h").value =
 				"$" + cocktail_hour_p;
-			console.log("  DEBUG: Artisan Cheese price set to", cocktail_hour_p);
 		} else {
 			document.getElementById("st-cocktail-hour-price").innerHTML = "-";
 			document.getElementById("cocktail-hour-price-h").value = "-";
-			console.log("  DEBUG: Artisan Cheese - total_guest_G is 0 or <= 0");
 		}
 	}
 
@@ -3195,33 +3322,27 @@ document.getElementById("total-reception-infant-price-h").value = "$"+reception_
 				"$" + cocktail_hour_p;
 			document.getElementById("cocktail-hour-price-h").value =
 				"$" + cocktail_hour_p;
-			console.log("  DEBUG: Laneway Grazing price set to", cocktail_hour_p);
 		} else {
 			document.getElementById("st-cocktail-hour-price").innerHTML = "-";
 			document.getElementById("cocktail-hour-price-h").value = "-";
-			console.log("  DEBUG: Laneway Grazing - total_guest_G is 0 or <= 0");
 		}
 	}
 
 	if (event_grazing == true) {
 		if (total_guest_G > 0) {
-			cocktail_hour_p = total_guest_G * 21;
+			cocktail_hour_p = total_guest_G * 20;
 			document.getElementById("event-style-grazing").value = cocktail_hour_p;
 			document.getElementById("st-cocktail-hour-price").innerHTML =
 				"$" + cocktail_hour_p;
 			document.getElementById("cocktail-hour-price-h").value =
 				"$" + cocktail_hour_p;
-			console.log("  DEBUG: Event Grazing price set to", cocktail_hour_p);
 		} else {
 			document.getElementById("st-cocktail-hour-price").innerHTML = "-";
 			document.getElementById("cocktail-hour-price-h").value = "-";
-			console.log("  DEBUG: Event Grazing - total_guest_G is 0 or <= 0");
 		}
 	}
 
 	if (cocktail_canapes == true) {
-		console.log("  DEBUG: Entering cocktail_canapes block");
-		console.log("  DEBUG: total_guest_G > 0 check:", total_guest_G > 0);
 		if (total_guest_G > 0) {
 			cocktail_hour_p = total_guest_G * 30;
 			document.getElementById("cocktail-canapes").value = cocktail_hour_p;
@@ -3229,20 +3350,11 @@ document.getElementById("total-reception-infant-price-h").value = "$"+reception_
 				"$" + cocktail_hour_p;
 			document.getElementById("cocktail-hour-price-h").value =
 				"$" + cocktail_hour_p;
-			console.log(
-				"  DEBUG: Cocktail Canapes price calculated:",
-				cocktail_hour_p,
-			);
-			console.log("  DEBUG: Price set to innerHTML:", "$" + cocktail_hour_p);
 		} else {
 			document.getElementById("st-cocktail-hour-price").innerHTML = "-";
 			document.getElementById("cocktail-hour-price-h").value = "-";
-			console.log(
-				"  DEBUG: Cocktail Canapes - total_guest_G is 0 or <= 0, setting to '-'",
-			);
 		}
 	} else {
-		console.log("  DEBUG: cocktail_canapes is NOT checked (false)");
 	}
 
 	if (
@@ -3253,7 +3365,6 @@ document.getElementById("total-reception-infant-price-h").value = "$"+reception_
 	) {
 		document.getElementById("st-cocktail-hour-price").innerHTML = "-";
 		document.getElementById("cocktail-hour-price-h").value = "-";
-		console.log("  DEBUG: All cocktail hour options unchecked, setting to '-'");
 	}
 
 	// Add Cocktail Hour price to Total Guests row (st-reception-type-price)
@@ -3290,21 +3401,11 @@ document.getElementById("total-reception-infant-price-h").value = "$"+reception_
 		// Update the hidden field for email
 		document.getElementById("total-reception-price-h").value =
 			"$" + combinedTotal;
-		console.log(
-			"  DEBUG: Combined Total Guests price:",
-			"$" + combinedTotal,
-			"(Reception:",
-			receptionPriceNum,
-			"+ Cocktail Hour:",
-			cocktailPriceNum + ")",
-		);
 	}
 
 	document.getElementById("st-total-adult").innerHTML = noOfAdult;
 	document.getElementById("st-total-children").innerHTML = noOfChildren;
 }
-
-//</script>
 
 function lastDate() {
 	var ld = Date.today().clearTime().moveToLastDayOfMonth();
@@ -3334,11 +3435,7 @@ function differencebtw2datef() {
 
 var dayFlag = 0;
 
-//<script>
-
 function weddingdatef2() {
-	//$("#next-prev-container").show();
-
 	$("input[type=radio][name=one-or-two-cuisine-buffet]").prop("checked", false);
 	$("input[type=radio][name=house-fine-dining-or-premium-fine-dining]").prop(
 		"checked",
@@ -3355,6 +3452,7 @@ function weddingdatef2() {
 	$("input[type=checkbox][name=wedding-rehearsal]").prop("checked", false);
 	$("input[type=checkbox][name=tea-and-coffee]").prop("checked", false);
 	$("input[type=checkbox][name=3d-styling-tool]").prop("checked", false);
+	$("input[type=checkbox][name=audio-guest-book]").prop("checked", false);
 
 	$("input[type=radio][name=byo-alcohol-yn]").prop("checked", false);
 	$("input[type=radio][name=bar-tab]").prop("checked", false);
@@ -3418,21 +3516,24 @@ function weddingdatef2() {
 	} else {
 		sundaySurchargeForFoodFlag = 0;
 	}
-
-	if (dayow == 0 || dayow == 5) {
-		$("#wedding-type-container-2").show();
-		$("#wedding-type-container").hide();
+	if (dayow == 0) {
+		$("#wedding-type-container").show();
+		$("#wedding-type-container-2").hide();
+		// Sunday (0) = $5,000
+		document.getElementById("full-wedding").value = 5000;
+		document.getElementById("micro-wedding").value = 5000;
+		dayFlag = 0;
+	}
+	if (dayow == 5) {
+		$("#wedding-type-container").show();
+		$("#wedding-type-container-2").hide();
 
 		// Sunday (0) or Friday (5) = $5,000
 		document.getElementById("full-wedding").value = 5000;
 		document.getElementById("micro-wedding").value = 5000;
-		document.getElementById("full-wedding-2").value = 5000;
-		document.getElementById("micro-wedding-2").value = 5000;
+		// document.getElementById("full-wedding-2").value = 5050;
+		// document.getElementById("micro-wedding-2").value = 5050;
 		dayFlag = 1;
-		//sundaySurchargeForFoodFlag=1;
-
-		//$("input[type=radio][name=venue-type-2]").prop('checked', false);
-		//$("input[type=radio][name=venue-type]").prop('checked', true);
 	}
 
 	if (dayow == 1 || dayow == 2 || dayow == 3) {
@@ -3442,9 +3543,6 @@ function weddingdatef2() {
 		document.getElementById("full-wedding").value = 3000;
 		document.getElementById("micro-wedding").value = 3000;
 		dayFlag = 2;
-
-		//$("input[type=radio][name=venue-type]").prop('checked', false);
-		//$("input[type=radio][name=venue-type-2]").prop('checked', true);
 	}
 
 	if (dayow == 4) {
@@ -3455,8 +3553,6 @@ function weddingdatef2() {
 		// Thursday (4) = $4,000
 		document.getElementById("full-wedding").value = 4000;
 		document.getElementById("micro-wedding").value = 4000;
-
-		//$("input[type=radio][name=venue-type]").prop('checked', false);
 	}
 
 	if (dayow == 6) {
@@ -3467,14 +3563,8 @@ function weddingdatef2() {
 		// Saturday (6) = $6,000
 		document.getElementById("full-wedding").value = 6000;
 		document.getElementById("micro-wedding").value = 6000;
-
-		//$("input[type=radio][name=venue-type]").prop('checked', false);
 	}
 }
-
-//</script>
-
-//<script>
 
 function verificationcode() {
 	let vcjsv = Math.floor(Math.random() * 100000 + 100000);
@@ -3495,10 +3585,6 @@ function verificationcode() {
 	document.getElementById("s_email_h-id").value =
 		document.getElementById("otp-email-id").value;
 }
-
-//</script>
-
-//</script>
 
 function vcode_update() {
 	var input_vericode = document.getElementById("vc-id").value;
@@ -3548,9 +3634,6 @@ function upemlnamefldhdn() {
 	$("#check-verification-email").show();
 }
 
-//<script>
-
-//<script>
 function validateForm3() {
 	if (dayFlag == 2) {
 		var x = document.forms["form_calc"]["venue-type"].value;
@@ -3560,13 +3643,13 @@ function validateForm3() {
 		}
 	}
 
-	if (dayFlag == 1) {
-		var y = document.forms["form_calc"]["venue-type-2"].value;
-		if (y == "" || y == null) {
-			alert("Venue Type must be selected before proceed next");
-			return false;
-		}
-	}
+	// if (dayFlag == 1) {
+	// 	var y = document.forms["form_calc"]["venue-type-2"].value;
+	// 	if (y == "" || y == null) {
+	// 		alert("Venue Type must be selected before proceed next");
+	// 		return false;
+	// 	}
+	// }
 
 	var x2 = document.forms["form_calc"]["reception-type"].value;
 	if (x2 == "" || x2 == null) {
@@ -3601,6 +3684,11 @@ function validateForm3() {
 	var oa8 = document.getElementById("wedding-rehearsal");
 	var oa9 = document.getElementById("tea-and-coffee");
 	var oa11 = document.getElementById("3d-styling-tool");
+	var oa12 = document.getElementById("audio-guest-book");
+	var oa13 = document.getElementById("house-dj");
+	var oa14 = document.getElementById("furniture-comfort-package");
+	var oa15 = document.getElementById("content-creator");
+	var oa16 = document.getElementById("on-day-music-coordinator");
 
 	if (!oa1.checked) {
 		if (
@@ -3608,7 +3696,12 @@ function validateForm3() {
 			!oa7.checked &&
 			!oa8.checked &&
 			!oa9.checked &&
-			!oa11.checked
+			!oa11.checked &&
+			!oa12.checked &&
+			!oa13.checked &&
+			!oa14.checked &&
+			!oa15.checked &&
+			!oa16.checked
 		) {
 			alert(
 				"At least one of the optional addons must be selected before proceed next",
@@ -3665,9 +3758,6 @@ function validateForm3() {
 		return false;
 	}
 }
-//</script>
-
-//<script>
 
 function validateForm4() {
 	var x12 = document.forms["form_calc"]["first-couple"].value;
@@ -3695,9 +3785,6 @@ function validateForm4() {
 	}
 }
 
-//</script>
-
-//<script>
 $(document).ready(function () {
 	$('input[type="text"]').click(function () {
 		if ($(this).attr("id") == "first_couple") {
@@ -3708,9 +3795,7 @@ $(document).ready(function () {
 		}
 	});
 });
-//</script
 
-//<script>
 $(document).ready(function () {
 	$('input[type="text"]').click(function () {
 		if ($(this).attr("id") == "second_couple") {
@@ -3721,9 +3806,7 @@ $(document).ready(function () {
 		}
 	});
 });
-//</script
 
-//<script>
 $(document).ready(function () {
 	$('input[type="phone"]').click(function () {
 		if ($(this).attr("id") == "phone") {
@@ -3734,9 +3817,7 @@ $(document).ready(function () {
 		}
 	});
 });
-//</script>
 
-//<script>
 function promoDiscountedPaymentPlanF() {
 	var date = new Date();
 	var lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0);
@@ -3825,14 +3906,11 @@ function promoDiscountedPaymentPlanF() {
 	document.getElementById("st-monthly-plan").innerHTML = "$" + monthlyplan2d;
 	document.getElementById("monthly-plan-h").value = "$" + monthlyplan2d;
 
-	document.getElementById("total-price-e-h").value = "$" + totalPriceDiscountG;
+	document.getElementById("total-price-e-h").value = totalPriceDiscountG;
 
 	document.getElementById("total-price2-e-h").value = "$" + totalPrice2G;
 }
 
-//</script>
-
-//<script>
 function incorrectPromoDiscountedPaymentPlanF() {
 	var date = new Date();
 	var lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0);
@@ -3918,12 +3996,10 @@ function incorrectPromoDiscountedPaymentPlanF() {
 	document.getElementById("st-monthly-plan").innerHTML = "$" + monthlyplan2d;
 	document.getElementById("monthly-plan-h").value = "$" + monthlyplan2d;
 
-	document.getElementById("total-price-e-h").value = "$" + totalPriceG;
+	document.getElementById("total-price-e-h").value = totalPriceG;
 
 	document.getElementById("total-price2-e-h").value = "$" + totalPrice2G;
 }
-
-//</script>
 
 function customBarTabPriceF() {
 	customBarTabPricev = document.getElementById("custom-bar-tab-price").value;
@@ -3957,7 +4033,6 @@ function customBarTabPriceF() {
 	//alert("Bar Tab alert");
 }
 
-//<script>
 $(document).ready(function () {
 	$('input[type="radio"]').click(function () {
 		if ($(this).attr("id") == "bar-tab") {
@@ -3971,9 +4046,7 @@ $(document).ready(function () {
 		}
 	});
 });
-//</script>
 
-//<script>
 $(document).ready(function () {
 	// Extract and clean the total price
 	//var total_price_text = $('#counter').text().replace(/[^\d.-]/g, '').trim();
@@ -3985,8 +4058,12 @@ $(document).ready(function () {
 
 	$("#pay-in-full-and-save-yes").change(function () {
 		if ($(this).is(":checked")) {
+			// netAmount = parseInt($("#gt-price-e-h").val());
+			netAmount = parseInt($("#discount-price-e-h").val(), 10) || 0;
 			// Calculate 10% discount
-			discounted_total_price_v = totalPriceG - 0.1 * totalPriceG;
+			discountedAmountAfterTenPercent = netAmount * 0.1;
+			discounted_total_price_v = netAmount - discountedAmountAfterTenPercent;
+
 			// Display the discounted price
 			$("#discounted-total-price").text(
 				"Discounted price: $" + discounted_total_price_v.toFixed(2),

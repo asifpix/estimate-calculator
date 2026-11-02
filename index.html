@@ -4,337 +4,123 @@
 <head>
     <link rel="stylesheet" href="assets/styles/est-styles.css">
     <meta name="viewport" content="width=device-width, user-scalable=no">
-    <style>
-        #total-an {
-            /*
-background:#D3BD95;
-width:80px;
-margin:0 auto;
-padding:8px;
-*/
-        }
-
-
-
-        div#wrapper {
-            transition: max-height 1000ms;
-            overflow: hidden;
-        }
-
-        #toggle:not(:checked)~div#wrapper {
-            max-height: 0;
-        }
-
-        #toggle:checked~div#wrapper {
-            /* max-height: 400px; */
-        }
-
-        #toggle:checked~label:after {
-            content: "hide - "
-        }
-
-        #toggle:not(checked)~label:after {
-            content: "Show Inclusions + "
-        }
-
-
-
-        div#wrapper-2 {
-            transition: max-height 1000ms;
-            overflow: hidden;
-        }
-
-        #toggle-2:not(:checked)~div#wrapper-2 {
-            max-height: 0;
-        }
-
-        #toggle-2:checked~div#wrapper-2 {
-            /* max-height: 400px; */
-        }
-
-        #toggle-2:checked~label:after {
-            content: "hide - "
-        }
-
-        #toggle-2:not(checked)~label:after {
-            content: "Show Inclusions + "
-        }
-
-
-
-        div#wrapper-3 {
-            transition: max-height 1000ms;
-            overflow: hidden;
-        }
-
-        #toggle-3:not(:checked)~div#wrapper-3 {
-            max-height: 0;
-        }
-
-        #toggle-3:checked~div#wrapper-3 {
-            /* max-height: 400px; */
-        }
-
-        #toggle-3:checked~label:after {
-            content: "hide - "
-        }
-
-        #toggle-3:not(checked)~label:after {
-            content: "Show Inclusions + "
-        }
-
-
-
-        div#wrapper-4 {
-            transition: max-height 1000ms;
-            overflow: hidden;
-        }
-
-        #toggle-4:not(:checked)~div#wrapper-4 {
-            max-height: 0;
-        }
-
-        #toggle-4:checked~div#wrapper-4 {
-            /* max-height: 400px; */
-        }
-
-        #toggle-4:checked~label:after {
-            content: "hide - "
-        }
-
-        #toggle-4:not(checked)~label:after {
-            content: "Show Inclusions + "
-        }
-
-
-        div#wrapper-5 {
-            transition: max-height 1000ms;
-            overflow: hidden;
-        }
-
-        #toggle-5:not(:checked)~div#wrapper-5 {
-            max-height: 0;
-        }
-
-        #toggle-5:checked~div#wrapper-5 {
-            max-height: 400px;
-        }
-
-        #toggle-5:checked~label:after {
-            content: "hide - "
-        }
-
-        #toggle-5:not(checked)~label:after {
-            content: "Show Inclusions + "
-        }
-
-
-        div#wrapper-6 {
-            transition: max-height 1000ms;
-            overflow: hidden;
-        }
-
-        #toggle-6:not(:checked)~div#wrapper-6 {
-            max-height: 0;
-        }
-
-        #toggle-6:checked~div#wrapper-6 {
-            max-height: 400px;
-        }
-
-        #toggle-6:checked~label:after {
-            content: "hide - "
-        }
-
-        #toggle-6:not(checked)~label:after {
-            content: "Show Inclusions + "
-        }
-
-
-        div#wrapper-7 {
-            transition: max-height 1000ms;
-            overflow: hidden;
-        }
-
-        #toggle-7:not(:checked)~div#wrapper-7 {
-            max-height: 0;
-        }
-
-        #toggle-7:checked~div#wrapper-7 {
-            max-height: 400px;
-        }
-
-        #toggle-7:checked~label:after {
-            content: "hide - "
-        }
-
-        #toggle-7:not(checked)~label:after {
-            content: "Show Inclusions + "
-        }
-
-
-        div#wrapper-8 {
-            transition: max-height 1000ms;
-            overflow: hidden;
-        }
-
-        #toggle-8:not(:checked)~div#wrapper-8 {
-            max-height: 0;
-        }
-
-        #toggle-8:checked~div#wrapper-8 {
-            max-height: 400px;
-        }
-
-        #toggle-8:checked~label:after {
-            content: "hide - "
-        }
-
-        #toggle-8:not(checked)~label:after {
-            content: "Show Inclusions + "
-        }
-
-
-        div#wrapper-9 {
-            transition: max-height 1000ms;
-            overflow: hidden;
-        }
-
-        #toggle-9:not(:checked)~div#wrapper-9 {
-            max-height: 0;
-        }
-
-        #toggle-9:checked~div#wrapper-9 {
-            max-height: 400px;
-        }
-
-        #toggle-9:checked~label:after {
-            content: "hide - "
-        }
-
-        #toggle-9:not(checked)~label:after {
-            content: "Show Inclusions + "
-        }
-
-
-
-        //*  ---------      *//
-
-
-
-        .container-day {
-            max-width: 800px;
-            margin: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .day-card {
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 1rem;
-        }
-
-        .day {
-            font-weight: 600;
-        }
-
-        .amount {
-            font-weight: 700;
-            color: #2c3e50;
-        }
-
-        /* Color tiers for earnings */
-        .amount[data-value="high"] {
-            color: #000000;
-        }
-
-        .amount[data-value="medium"] {
-            color: #000000;
-        }
-
-        .amount[data-value="low"] {
-            color: #000000;
-        }
-
-        /* Desktop styles */
-        @media (min-width: 600px) {
-            .container {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 16px;
-            }
-        }
-    </style>
-
-
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
     <script src="js/wsec.js"></script>
-
-
-
-
 </head>
 
 <body>
-
-
-
     <div id="calculator_container" style="display:block">
-
+        <!-- form start -->
         <form id="form_calc" action="https://estimate.thelittlelaneway.com.au/thank-you/" method="post" target="votar">
 
+            <!-- header start -->
             <div class="head-container">
                 <div class="head-rt-conatiner">
                     <h1 class="head-lt-container-title">Wedding Spend Estimate</h1>
                 </div>
                 <div class="head-lt-container">
-
                     <div id="price" class="alert alert-info mt-3">
-                        <!--<p class="header-price-text" style="font-size:14px;">Your Total Price will be: </p>-->
                         <p id="total-an"> $ <span id="counter" class="count">0</span></p>
+                        <p id="total-black-friday-counter" style="display: none;"> Black Friday Price $ <span id="black-friday-total" class="count">0</span></p>
                     </div>
-
                 </div>
             </div>
+            <!-- header end -->
 
-
+            <!-- calculator main start -->
             <div class="calc-main">
                 <div class="tab">
+
+                    <!-- hidden input for form submission start -->
+                    <div id="hidden-input-container" style="display:none">
+                        <input type="hidden" id="venue-type-h" name="venue-type-h" value="venue type">
+                        <input type="hidden" id="venue-price-h" name="venue-price-h" value="venue-price-h">
+                        <input type="hidden" id="deposit-price-h" name="deposit-price-h" value="deposit-price-h">
+                        <input type="hidden" id="weekly-plan-h" name="weekly-plan-h" value="weekly-plan-h">
+                        <input type="hidden" id="fortnightly-plan-h" name="fortnightly-plan-h"
+                            value="fortnightly-plan-h">
+                        <input type="hidden" id="monthly-plan-h" name="monthly-plan-h" value="monthly-plan-h">
+                        <input type="hidden" id="weekly-plan-lbl-h" name="weekly-plan-lbl-h" value="weekly-plan-lbl-h">
+                        <input type="hidden" id="fortnightly-plan-lbl-h" name="fortnightly-plan-lbl-h"
+                            value="fortnightly-plan-lbl-h">
+                        <input type="hidden" id="monthly-plan-lbl-h" name="monthly-plan-lbl-h"
+                            value="monthly-plan-lbl-h">
+                        <input type="hidden" id="total-price-e-h" name="total-price-e-h" value="total-price-e-h">
+                        <input type="hidden" id="discount-price-e-h" name="discount-price-e-h" value="0">
+                        <input type="hidden" id="gt-price-e-h" name="gt-price-e-h" value="gt-price-e-h">
+                        <input type="hidden" id="cleaning-charge-e-h" name="cleaning-charge-e-h" value="0">
+                        <input type="hidden" id="deposit-date-h" name="deposit-date-h" value="deposit-date-h">
+                        <input type="hidden" id="total-price2-e-h" name="total-price2-e-h" value="total-price2-e-h">
+                        <input type="hidden" id="optional-addon-h" name="optional-addon-h" value=" ">
+                        <input type="hidden" id="level-of-styling-h" name="level-of-styling-h"
+                            value="level-of-styling-h">
+                        <input type="hidden" id="round-table-h" name="round-table-h" value="round-table-h">
+                        <input type="hidden" id="level-of-styling-price-h" name="level-of-styling-price-h" value="-">
+                        <input type="hidden" id="round-table-price-h" name="round-table-price-h" value="">
+                        <input type="hidden" id="style-type-sof-h" name="style-type-sof-h" value="No">
+                        <input type="hidden" id="byo-alcohol-yn-h" name="byo-alcohol-yn-h" value="byo-alcohol-yn-h">
+                        <input type="hidden" id="byo-alcohol-yn-price-h" name="byo-alcohol-yn-price-h" value="0">
+                        <input type="hidden" id="add-mixologist-yn-h" name="add-mixologist-yn-h" value="No">
+                        <input type="hidden" id="add-mixologist-yn-price-h" name="add-mixologist-yn-price-h" value="0">
+                        <input type="hidden" id="optional-addon-teancofee-price-h"
+                            name="optional-addon-teancofee-price-h" value="0">
+                        <input type="hidden" id="optional-addon-grazing-platter-price-h"
+                            name="optional-addon-grazing-platter-price-h" value="0">
+                        <input type="hidden" id="os-videobooth-price-h" name="os-videobooth-price-h" value="-">
+                        <input type="hidden" id="os-mc-price-h" name="os-mc-price-h" value="-">
+                        <input type="hidden" id="os-photobooth-price-h" name="os-photobooth-price-h" value="-">
+                        <input type="hidden" id="os-house-celebrant-price-h" name="os-house-celebrant-price-h"
+                            value="-">
+                        <input type="hidden" id="os-teaser-price-h" name="os-teaser-price-h" value="-">
+                        <input type="hidden" id="os-champagne-tower-price-h" name="os-champagne-tower-price-h"
+                            value="-">
+                        <input type="hidden" id="os-wedding-rehearsal-price-h" name="os-wedding-rehearsal-price-h"
+                            value="-">
+                        <input type="hidden" id="os-tea-and-coffee-price-h" name="os-tea-and-coffee-price-h" value="-">
+                        <input type="hidden" id="os-audio-guest-book-price-h" name="os-audio-guest-book-price-h"
+                            value="-">
+                        <input type="hidden" id="os-house-dj-price-h" name="os-house-dj-price-h" value="-">
+                        <input type="hidden" id="os-furniture-comfort-package-price-h" name="os-furniture-comfort-package-price-h" value="-">
+                        <input type="hidden" id="os-content-creator-price-h" name="os-content-creator-price-h" value="-">
+                        <input type="hidden" id="os-on-day-music-coordinator-price-h" name="os-on-day-music-coordinator-price-h" value="-">
+
+                        <input type="hidden" id="os-grazing-platter-price-h" name="os-grazing-platter-price-h"
+                            value="-">
+                        <input type="hidden" id="os-3d-styling-tool-price-h" name="os-3d-styling-tool-price-h"
+                            value="-">
+                        <input type="hidden" id="promocode-total-price-h" name="promocode-total-price-h" value="none">
+                        <input type="hidden" id="bar-tab-price-h" name="bar-tab-price-h" value="0">
+                        <input type="hidden" id="bar-tab-yn-h" name="bar-tab-yn-h" value="No">
+                        <input type="hidden" id="discounted-total-price-h" name="discounted-total-price-h" value="-">
+                        <input type="hidden" id="cocktail-hour-h" name="cocktail-hour-h" value="cocktail hour">
+                        <input type="hidden" id="cocktail-hour-price-h" name="cocktail-hour-price-h" value="-">
+                        <input type="hidden" id="reception-type-h" name="reception-type-h" value="reception type">
+                        <input type="hidden" name="canapes-price-h" value="" id="canapes-price-h">
+                    </div>
+                    <!-- hidden input for form submission end -->
+
                     <!-- Wedding date  Starts -->
-                    <div id="contact-details-s3-container" style="">
+                    <div id="asdfasdfsdf">
                         <div class="calc-inner-2" id="results">
 
                             <div style="display: flex; margin-bottom: 10px;">
                                 <div style="width: 45%;">
                                     <p>Wedding Date</p>
                                 </div>
-                                <div style="width: 55%;display: inherit;">
+                                <div style="width: 55%; display: inherit;">
                                     <input class="guest-number-input" type="date" name="wedding-date" id="wedding_date"
                                         onchange="weddingdatef2()">
                                 </div>
                             </div>
 
-
                             <div style="display: flex; margin-bottom: 10px;">
                                 <div style="width: 45%;">
                                     <p><b><i>Venue Price:</i></b></p>
-
                                 </div>
                                 <div style="width: 55%;display: inherit;">
-
-
-
                                     <table>
                                         <tr>
                                             <td>
-
                                                 <div class="container-day">
                                                     <div class="day-card">
                                                         <div class="day">Monday</div>
@@ -365,29 +151,21 @@ padding:8px;
                                                         <div class="amount" data-value="high">$5,000</div>
                                                     </div>
                                                 </div>
-
-
                                             </td>
                                         </tr>
-
-
                                     </table>
                                 </div>
                             </div>
-
-
-
                         </div>
                     </div>
-
 
                     <!-- Venue Hire Starts -->
                     <div id="wedding-type-container" style="display:none">
                         <div class="calc-inner-1" id="results">
                             <h2>What type of venue hire are you looking for?</h2>
                             <table>
-                                <tr>
-                                    <td style="padding-right: 10px;width:32%;">
+                                <tr style="display: flex;flex-direction: row; gap: 10px;flex-wrap: wrap;">
+                                    <td style="flex-grow: 1;">
                                         <input type="radio" name="venue-type" value="3000" id="full-wedding"
                                             class="Single" required>
                                         <label for="full-wedding">
@@ -398,7 +176,7 @@ padding:8px;
                                             </div>
                                         </label>
                                     </td>
-                                    <td style="padding-left: 10px; padding-right: 10px; width:32%;">
+                                    <td style="flex-grow: 1;">
                                         <input type="radio" name="venue-type" value="3000" id="micro-wedding" required>
                                         <label for="micro-wedding">
                                             <div class="opt-box-center">
@@ -407,83 +185,8 @@ padding:8px;
                                                 <p>20 - 40 Guest</p>
                                             </div>
                                         </label>
-
-                                        <input type="hidden" id="venue-type-h" name="venue-type-h" value="venue type">
-                                        <input type="hidden" id="venue-price-h" name="venue-price-h"
-                                            value="venue-price-h">
-                                        <input type="hidden" id="deposit-price-h" name="deposit-price-h"
-                                            value="deposit-price-h">
-                                        <input type="hidden" id="weekly-plan-h" name="weekly-plan-h"
-                                            value="weekly-plan-h">
-                                        <input type="hidden" id="fortnightly-plan-h" name="fortnightly-plan-h"
-                                            value="fortnightly-plan-h">
-                                        <input type="hidden" id="monthly-plan-h" name="monthly-plan-h"
-                                            value="monthly-plan-h">
-                                        <input type="hidden" id="weekly-plan-lbl-h" name="weekly-plan-lbl-h"
-                                            value="weekly-plan-lbl-h">
-                                        <input type="hidden" id="fortnightly-plan-lbl-h" name="fortnightly-plan-lbl-h"
-                                            value="fortnightly-plan-lbl-h">
-                                        <input type="hidden" id="monthly-plan-lbl-h" name="monthly-plan-lbl-h"
-                                            value="monthly-plan-lbl-h">
-                                        <input type="hidden" id="total-price-e-h" name="total-price-e-h"
-                                            value="total-price-e-h">
-                                        <input type="hidden" id="deposit-date-h" name="deposit-date-h"
-                                            value="deposit-date-h">
-                                        <input type="hidden" id="total-price2-e-h" name="total-price2-e-h"
-                                            value="total-price2-e-h">
-                                        <input type="hidden" id="optional-addon-h" name="optional-addon-h" value=" ">
-                                        <input type="hidden" id="level-of-styling-h" name="level-of-styling-h"
-                                            value="level-of-styling-h">
-                                        <input type="hidden" id="round-table-h" name="round-table-h"
-                                            value="round-table-h">
-                                        <input type="hidden" id="level-of-styling-price-h"
-                                            name="level-of-styling-price-h" value="-">
-                                        <input type="hidden" id="round-table-price-h" name="round-table-price-h"
-                                            value="">
-                                        <input type="hidden" id="style-type-sof-h" name="style-type-sof-h" value="No">
-                                        <input type="hidden" id="byo-alcohol-yn-h" name="byo-alcohol-yn-h"
-                                            value="byo-alcohol-yn-h">
-                                        <input type="hidden" id="byo-alcohol-yn-price-h" name="byo-alcohol-yn-price-h"
-                                            value="0">
-                                        <input type="hidden" id="add-mixologist-yn-h" name="add-mixologist-yn-h"
-                                            value="No">
-                                        <input type="hidden" id="add-mixologist-yn-price-h"
-                                            name="add-mixologist-yn-price-h" value="0">
-                                        <input type="hidden" id="optional-addon-teancofee-price-h"
-                                            name="optional-addon-teancofee-price-h" value="0">
-                                        <input type="hidden" id="optional-addon-grazing-platter-price-h"
-                                            name="optional-addon-grazing-platter-price-h" value="0">
-                                        <input type="hidden" id="os-videobooth-price-h" name="os-videobooth-price-h"
-                                            value="-">
-                                        <input type="hidden" id="os-mc-price-h" name="os-mc-price-h" value="-">
-                                        <input type="hidden" id="os-photobooth-price-h" name="os-photobooth-price-h"
-                                            value="-">
-                                        <input type="hidden" id="os-house-celebrant-price-h"
-                                            name="os-house-celebrant-price-h" value="-">
-                                        <input type="hidden" id="os-teaser-price-h" name="os-teaser-price-h" value="-">
-                                        <input type="hidden" id="os-champagne-tower-price-h"
-                                            name="os-champagne-tower-price-h" value="-">
-                                        <input type="hidden" id="os-wedding-rehearsal-price-h"
-                                            name="os-wedding-rehearsal-price-h" value="-">
-                                        <input type="hidden" id="os-tea-and-coffee-price-h"
-                                            name="os-tea-and-coffee-price-h" value="-">
-                                        <input type="hidden" id="os-grazing-platter-price-h"
-                                            name="os-grazing-platter-price-h" value="-">
-                                        <input type="hidden" id="os-3d-styling-tool-price-h"
-                                            name="os-3d-styling-tool-price-h" value="-">
-                                        <input type="hidden" id="promocode-total-price-h" name="promocode-total-price-h"
-                                            value="none">
-                                        <input type="hidden" id="bar-tab-price-h" name="bar-tab-price-h" value="0">
-                                        <input type="hidden" id="bar-tab-yn-h" name="bar-tab-yn-h" value="No">
-                                        <input type="hidden" id="discounted-total-price-h"
-                                            name="discounted-total-price-h" value="-">
-
-
-
-
                                     </td>
-
-                                    <td style="padding-left: 10px;width:32%;">
+                                    <td style="flex-grow: 1;">
                                         <input type="radio" name="venue-type" value="2500" id="elopement" class="Single"
                                             required>
                                         <label for="elopement">
@@ -494,81 +197,52 @@ padding:8px;
                                             </div>
                                         </label>
                                     </td>
-
-
-
                                 </tr>
                             </table>
 
-
                             <!---ceremony only or ceremony and reception start-->
                             <div id="ceremony-reception-container" style="display:none">
-
-                                <div class="calc-inner-1" id="results" style="width:86%">
-
+                                <div id="results" style="padding: 20px 0px;">
                                     <table>
-                                        <tr>
-                                            <td class="space-right" style="width: 30%;">
+                                        <tr style="display: flex; flex-direction: row; gap: 10px;flex-wrap: wrap;">
+                                            <td style="flex-grow: 1;">
                                                 <input type="radio" name="ceremony-reception-venue-hire"
                                                     id="ceremony-only-venue-hire" value="0">
                                                 <label for="ceremony-only-venue-hire">
                                                     <div class="opt-box-center">
-                                                        <div style="display: block;">
-                                                            <!--<img class="recap-icon" src="assets/imgs/buffet.png">-->
-                                                        </div>
                                                         <div>
                                                             <h3 style="text-align:center;">Ceremony Only</h3>
-                                                            <!-- <p><i>Price: $65 per person</i></p> -->
                                                         </div>
                                                     </div>
                                                 </label>
                                             </td>
-
-                                            <td class="space-right" style="width: 30%;">
+                                            <td style="flex-grow: 1;">
                                                 <input type="radio" name="ceremony-reception-venue-hire"
                                                     id="reception-only-venue-hire-only-reception" value="0">
                                                 <label for="reception-only-venue-hire-only-reception">
                                                     <div class="opt-box-center">
-                                                        <div style="display: block;">
-                                                            <!--<img class="recap-icon" src="assets/imgs/buffet.png">-->
-                                                        </div>
                                                         <div>
                                                             <h3 style="text-align:center;">Reception Only</h3>
-                                                            <!-- <p><i>Price: $65 per person</i></p> -->
                                                         </div>
                                                     </div>
                                                 </label>
                                             </td>
-
-
-                                            <td class="space-right" style="width: 40%;">
+                                            <td style="flex-grow: 1;">
                                                 <input type="radio" name="ceremony-reception-venue-hire"
                                                     id="reception-only-venue-hire" value="0">
                                                 <label for="reception-only-venue-hire">
                                                     <div class="opt-box-center">
-                                                        <div style="display: block;">
-                                                            <!--<img class="recap-icon" src="assets/imgs/buffet.png"> -->
-                                                        </div>
                                                         <div>
                                                             <h3 style="text-align:center;">Ceremony & Reception</h3>
-                                                            <!-- <p><i>Price: $85 per person</i></p> -->
                                                         </div>
                                                     </div>
                                                 </label>
                                             </td>
                                         </tr>
                                     </table>
-
                                 </div>
-
-
-
-
                             </div>
-
                             <!---ceremony only or ceremony and reception ends-->
-
-
 
                             <!---ceremony only start-->
                             <div id="ceremony-only-container" style="display:none">
@@ -580,12 +254,8 @@ padding:8px;
                                                     id="ceremony-only-venue-hire-2" value="0">
                                                 <label for="ceremony-only-venue-hire-2">
                                                     <div class="opt-box-center">
-                                                        <div style="display: block;">
-                                                            <!--<img class="recap-icon" src="assets/imgs/buffet.png">-->
-                                                        </div>
                                                         <div>
                                                             <h3 style="text-align:center;">Ceremony Only</h3>
-                                                            <!-- <p><i>Price: $65 per person</i></p> -->
                                                         </div>
                                                     </div>
                                                 </label>
@@ -595,171 +265,6 @@ padding:8px;
                                 </div>
                             </div>
                             <!---ceremony only  ends-->
-                        </div>
-                    </div>
-
-
-
-
-                    <div id="wedding-type-container-2" style="display:none">
-                        <div class="calc-inner-1" id="results">
-                            <h2>What type of venue hire are you looking for?</h2>
-
-
-                            <table>
-                                <tr>
-                                    <td style="padding-right: 10px; width:32%;">
-                                        <input type="radio" name="venue-type-2" value="5000" id="full-wedding-2"
-                                            class="Single" required>
-                                        <label for="full-wedding-2">
-                                            <div class="opt-box-center">
-                                                <img class="venue-icon" src="assets/imgs/full-wedding.png">
-                                                <h3>Full Wedding</h3>
-                                                <p>50 - 120 guests</p>
-                                            </div>
-                                        </label>
-                                    </td>
-                                    <td style="padding-left: 10px; padding-right: 10px; width:32%;">
-                                        <input type="radio" name="venue-type-2" value="5000" id="micro-wedding-2"
-                                            required>
-                                        <label for="micro-wedding-2">
-                                            <div class="opt-box-center">
-                                                <img class="venue-icon" src="assets/imgs/micro-wedding.png">
-                                                <h3>Micro Wedding</h3>
-                                                <p>20 - 40 Guest</p>
-                                            </div>
-                                        </label>
-
-
-                                    </td>
-
-                                    <td style="padding-left: 10px;width:32%;">
-                                        <input type="radio" name="venue-type-2" value="2500" id="elopement-2"
-                                            class="Single" required>
-                                        <label for="elopement-2">
-                                            <div class="opt-box-center">
-                                                <img class="venue-icon" src="assets/imgs/elopement.png">
-                                                <h3>Elopement</h3>
-                                                <p>4 - 15 guests</p>
-                                            </div>
-                                        </label>
-                                    </td>
-
-
-
-                                </tr>
-                            </table>
-
-
-
-                            <!---ceremony only or ceremony and reception weekend start-->
-                            <div id="ceremony-reception-container-wknd" style="display:none">
-
-                                <div class="calc-inner-1" id="results" style="width:86%">
-
-                                    <table>
-                                        <tr>
-                                            <td class="space-right" style="width: 30%;">
-                                                <input type="radio" name="ceremony-reception-venue-hire-wknd"
-                                                    id="ceremony-only-venue-hire-wknd" value="0">
-                                                <label for="ceremony-only-venue-hire-wknd">
-                                                    <div class="opt-box-center">
-                                                        <div style="display: block;">
-                                                            <!--<img class="recap-icon" src="assets/imgs/buffet.png">-->
-                                                        </div>
-                                                        <div>
-                                                            <h3 style="text-align:center;">Ceremony Only</h3>
-                                                            <!-- <p><i>Price: $65 per person</i></p> -->
-                                                        </div>
-                                                    </div>
-                                                </label>
-                                            </td>
-
-                                            <td class="space-right" style="width: 30%;">
-                                                <input type="radio" name="ceremony-reception-venue-hire-wknd"
-                                                    id="reception-only-venue-hire-only-reception-wknd" value="0">
-                                                <label for="reception-only-venue-hire-only-reception-wknd">
-                                                    <div class="opt-box-center">
-                                                        <div style="display: block;">
-                                                            <!--<img class="recap-icon" src="assets/imgs/buffet.png">-->
-                                                        </div>
-                                                        <div>
-                                                            <h3 style="text-align:center;">Reception Only</h3>
-                                                            <!-- <p><i>Price: $65 per person</i></p> -->
-                                                        </div>
-                                                    </div>
-                                                </label>
-                                            </td>
-
-
-                                            <td class="space-right" style="width: 40%;">
-                                                <input type="radio" name="ceremony-reception-venue-hire-wknd"
-                                                    id="reception-only-venue-hire-wknd" value="0">
-                                                <label for="reception-only-venue-hire-wknd">
-                                                    <div class="opt-box-center">
-                                                        <div style="display: block;">
-                                                            <!--<img class="recap-icon" src="assets/imgs/buffet.png"> -->
-                                                        </div>
-                                                        <div>
-                                                            <h3 style="text-align:center;">Ceremony & Reception</h3>
-                                                            <!-- <p><i>Price: $85 per person</i></p> -->
-                                                        </div>
-                                                    </div>
-                                                </label>
-                                            </td>
-                                        </tr>
-                                    </table>
-
-                                </div>
-
-
-
-
-                            </div>
-
-                            <!---ceremony only or ceremony and reception ends-->
-
-
-
-                            <!---ceremony only start-->
-
-                            <div id="ceremony-only-container-wknd" style="display:none">
-
-                                <div class="calc-inner-1" id="results" style="width:65%">
-
-                                    <table>
-                                        <tr>
-                                            <td class="space-right" style="width: 45%;">
-                                                <input type="radio" name="ceremony-only-venue-hire-2-wknd"
-                                                    id="ceremony-only-venue-hire-2-wknd" value="0">
-                                                <label for="ceremony-only-venue-hire-2-wknd">
-                                                    <div class="opt-box-center">
-                                                        <div style="display: block;">
-                                                            <!--<img class="recap-icon" src="assets/imgs/buffet.png">-->
-                                                        </div>
-                                                        <div>
-                                                            <h3 style="text-align:center;">Ceremony Only</h3>
-                                                            <!-- <p><i>Price: $65 per person</i></p> -->
-                                                        </div>
-                                                    </div>
-                                                </label>
-                                            </td>
-                                        </tr>
-                                    </table>
-
-                                </div>
-
-
-
-
-                            </div>
-
-                            <!---ceremony only weekend  ends-->
-
-
-
-
-
                         </div>
                     </div>
 
@@ -776,9 +281,8 @@ padding:8px;
                                     </div>
                                     <div class="rept-text">
                                         <h3>Artisan Cheese Platters</h3>
-                                        <p><i>Price: $13 per person</i></p>
+                                        <p><i>Price: $12 per person</i></p>
                                         <p>Premium selection of artisan cheeses with accompaniments.</p>
-
                                     </div>
                                 </div>
                             </label>
@@ -793,7 +297,6 @@ padding:8px;
                                         <h3>Laneway Style Grazing</h3>
                                         <p><i>Price: $16 per person</i></p>
                                         <p>Our signature grazing style with a variety of delicious options.</p>
-
                                     </div>
                                 </div>
                             </label>
@@ -806,7 +309,7 @@ padding:8px;
                                     </div>
                                     <div class="rept-text">
                                         <h3>Event Style Grazing</h3>
-                                        <p><i>Price: $21 per person</i></p>
+                                        <p><i>Price: $20 per person</i></p>
                                         <p>Premium event-style grazing with elevated presentation.</p>
 
                                     </div>
@@ -823,14 +326,9 @@ padding:8px;
                                         <h3>Canapes (3 per person)</h3>
                                         <p><i>Price: $30 per person</i></p>
                                         <p>Elegant canapes, three per person, perfect for cocktail hour.</p>
-
                                     </div>
                                 </div>
                             </label>
-
-                            <input type="hidden" id="cocktail-hour-h" name="cocktail-hour-h" value="cocktail hour">
-                            <input type="hidden" id="cocktail-hour-price-h" name="cocktail-hour-price-h" value="-">
-
                         </div>
                     </div>
 
@@ -847,14 +345,13 @@ padding:8px;
                                     </div>
                                     <div class="rept-text">
                                         <h3>Buffet</h3>
-                                        <p><i>Adult: $65 / Children: $30 per person</i></p>
+                                        <p><i>Adult: $65 / Children: $35 per person</i></p>
                                         <p>A relaxed, self serve style with a variety of dished to suite all tastes.</p>
                                     </div>
                                 </div>
                             </label>
 
                             <input type="radio" name="reception-type" value="600" id="canapes">
-                            
                             <label style="margin-bottom: 20px;" for="canapes">
                                 <div class="opt-box-center">
                                     <div style="display: block;">
@@ -862,9 +359,10 @@ padding:8px;
                                     </div>
                                     <div class="rept-text">
                                         <h3>Canapes</h3>
-                                        <p><i>Adult: $90 per person / Children: $30 per person</i></p>
+                                        <p><i>Adult: $90 per person / Children: $35 per person</i></p>
                                         <p>Bite sized treats perfect for mingling and socializing.</p>
-                                        <p><small>Note: A $600 fee will apply for removal and reinstatement of furniture.</small></p>
+                                        <p><small>Note: A $600 fee will apply for removal and reinstatement of
+                                                furniture.</small></p>
                                     </div>
                                 </div>
                             </label>
@@ -875,10 +373,9 @@ padding:8px;
                                         <img class="recap-icon" src="assets/imgs/feasting.png">
                                     </div>
                                     <div class="rept-text">
-                                        <h3>Feasting</h3>
-                                        <p><i>Adult: $105 per person / Children: $30 per person</i></p>
+                                        <h3>Shared Dining</h3>
+                                        <p><i>Adult: $110 per person / Children: $35 per person</i></p>
                                         <p>A communal dining experience with shared piatters.</p>
-
                                     </div>
                                 </div>
                             </label>
@@ -890,9 +387,8 @@ padding:8px;
                                     </div>
                                     <div class="rept-text">
                                         <h3>Fine Dining</h3>
-                                        <p><i>Adult: $115 per person / Children: $30 per person</i></p>
+                                        <p><i>Adult: $120 per person / Children: $35 per person</i></p>
                                         <p>An elegant, multi-course meal served to each guest.</p>
-
                                     </div>
                                 </div>
                             </label>
@@ -911,7 +407,7 @@ padding:8px;
                                                         </div>
                                                         <div>
                                                             <h3 style="text-align:center;">House Fine Dining</h3>
-                                                            <p><i>Price: $115 per person</i></p>
+                                                            <p><i>Price: $120 per person</i></p>
                                                         </div>
                                                     </div>
                                                 </label>
@@ -926,26 +422,16 @@ padding:8px;
                                                         </div>
                                                         <div>
                                                             <h3 style="text-align:center;">Premium Fine Dining</h3>
-                                                            <p><i>Price: $135 per person</i></p>
+                                                            <p><i>Price: $140 per person</i></p>
                                                         </div>
                                                     </div>
                                                 </label>
                                             </td>
                                         </tr>
                                     </table>
-
                                 </div>
-
-
-
-
                             </div>
-
                             <!--- House Fine Dining or Premium Fine Dining ends -->
-
-
-
-
 
                             <input type="radio" name="reception-type" value="0" id="custom-menu">
                             <label style="margin-bottom: 0px;" for="custom-menu">
@@ -962,15 +448,11 @@ padding:8px;
                                 </div>
                             </label>
 
-
                             <!---Custom Menu start-->
-
                             <div id="custom-menu-price-container" style="display:none">
 
                                 <label style="margin-bottom: 20px;">
-
                                     <div class="calc-inner-1" id="results" style="width:65%">
-
                                         <table>
                                             <tr>
                                                 <td class="space-right" style="width: 45%;">
@@ -987,20 +469,11 @@ padding:8px;
                                                 </td>
                                             </tr>
                                         </table>
-
                                     </div>
-
                                 </label>
-
-
                             </div>
-
                             <!---Custom Menu  ends-->
 
-
-
-                            <input type="hidden" id="reception-type-h" name="reception-type-h" value="reception type">
-                            <input type="hidden" name="canapes-price-h" value="" id="canapes-price-h">
                         </div>
                     </div>
 
@@ -1053,11 +526,7 @@ padding:8px;
                                     </span>
                                 </div>
                             </div>
-
-
                         </div>
-
-
                     </div>
 
                     <!-- optional addons -->
@@ -1077,23 +546,26 @@ padding:8px;
                                 </div>
                             </div>
                             <div class="opt-addon-main-container">
+                                
                                 <div class="opt-inner-container space-right space-bottom">
-                                    <input type="checkbox" class="type-hidden" name="photobooth" value="450"
-                                        id="photobooth">
-                                    <label for="photobooth">
+                                    <input type="checkbox" class="type-hidden" name="audio-guest-book" value="250"
+                                        id="audio-guest-book">
+                                    <label for="audio-guest-book">
                                         <div class="opt-box-center">
-                                            <h3>Photobooth</h3>
-                                            <p><i>Price: $450</i></p>
+                                            <h3>Audio Guestbook</h3>
+                                            <p><i>Price: $250</i></p>
+                                            <!--<p style="color:red;">Free - Big Wedding Sale</p>-->
                                         </div>
                                     </label>
                                 </div>
                                 <div class="opt-inner-container space-left space-bottom">
-                                    <input type="checkbox" class="type-hidden" name="champagne-tower" value="200"
+                                    <input type="checkbox" class="type-hidden" name="champagne-tower" value="250"
                                         id="champagne-tower">
                                     <label for="champagne-tower">
                                         <div class="opt-box-center">
                                             <h3>Champagne Tower</h3>
-                                            <p><i>Price: from $200</i></p>
+                                            <p><i>Price: $250</i></p>
+                                            <!--<p style="color:red;">Free - Big Wedding Sale</p>-->
                                         </div>
                                     </label>
                                 </div>
@@ -1110,7 +582,7 @@ padding:8px;
                                     </label>
                                 </div>
                                 <div class="opt-inner-container space-left space-bottom">
-                                    <input type="checkbox" class="type-hidden" name="tea-and-coffee" value="5"
+                                    <input type="checkbox" class="type-hidden" name="tea-and-coffee" value="3"
                                         id="tea-and-coffee">
                                     <label for="tea-and-coffee">
                                         <div class="opt-box-center">
@@ -1131,11 +603,68 @@ padding:8px;
                                         </div>
                                     </label>
                                 </div>
+                                <div class="opt-inner-container space-left space-bottom">
+                                    <input type="checkbox" class="type-hidden" name="photobooth" value="450"
+                                        id="photobooth">
+                                    <label for="photobooth">
+                                        <div class="opt-box-center">
+                                            <h3>Photobooth</h3>
+                                            <p><i>Price: $450</i></p>
+                                        </div>
+                                    </label>
+                                </div>
                             </div>
+                            <div class="opt-addon-main-container">
+                                <div class="opt-inner-container space-right space-bottom">
+                                    <input type="checkbox" class="type-hidden" name="house-dj" value="1100"
+                                        id="house-dj">
+                                    <label for="house-dj">
+                                        <div class="opt-box-center">
+                                            <h3>House DJ</h3>
+                                            <p><i>Price: $1,100</i></p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="opt-inner-container space-left space-bottom">
+                                    <input type="checkbox" class="type-hidden" name="furniture-comfort-package" value="750"
+                                        id="furniture-comfort-package">
+                                    <label for="furniture-comfort-package">
+                                        <div class="opt-box-center">
+                                            <h3>Furniture Comfort Package</h3>
+                                            <p><i>Price: $750</i></p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+
+                            <div class="opt-addon-main-container">
+                                <div class="opt-inner-container space-right space-bottom">
+                                    <input type="checkbox" class="type-hidden" name="content-creator" value="800"
+                                        id="content-creator">
+                                    <label for="content-creator">
+                                        <div class="opt-box-center">
+                                            <h3>Content Creator</h3>
+                                            <p><i>Price: $800 / 8 Hours</i></p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="opt-inner-container space-left space-bottom">
+                                    <input type="checkbox" class="type-hidden" name="on-day-music-coordinator" value="500"
+                                        id="on-day-music-coordinator">
+                                    <label for="on-day-music-coordinator">
+                                        <div class="opt-box-center">
+                                            <h3>On-The-Day Music Coordinator</h3>
+                                            <p><i>Price: $500</i></p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+
+
                         </div>
                     </div>
-
-
 
                     <!---BYO Alcohol-->
                     <div id="byo-alcohol-container" style="display:none">
@@ -1144,7 +673,6 @@ padding:8px;
                             <p><small>*All drink including juice, soft drinks and alcohol. Sparkling water and filtered
                                     water free of charge</small></p>
                             <p><i>Price: $950</i></p>
-
                             <table>
                                 <tr>
                                     <td class="space-right" style="width: 50%;">
@@ -1176,26 +704,12 @@ padding:8px;
                                     </td>
                                 </tr>
                             </table>
-
                         </div>
-
-
-
-
                     </div>
-
-
-
-
-
 
                     <!---Bar Tab-->
                     <div id="bar-tab-container" style="display:none">
-
-
-
                         <div class="calc-inner-1" id="results">
-
                             <table>
                                 <tr>
                                     <td class="space-right" style="width: 50%;">
@@ -1219,22 +733,12 @@ padding:8px;
                             <div style="padding-right:6px;">
                                 <table border="1">
                                     <tr>
-
-
-
                                         <td class="space-right" style="width: 50%;">
-
-
                                             <div class="opt-box-center">
-
-
                                                 <div style="width: 75%;">
                                                     <p>Custom Price (Above $2000) </p>
                                                 </div>
-
-
                                             </div>
-
                                         </td>
                                         <td class="space-left">
                                             <div class="opt-box-center">
@@ -1248,24 +752,11 @@ padding:8px;
                                                 </div>
                                             </div>
                                         </td>
-
-
-
                                     </tr>
                                 </table>
-
                             </div>
-
                         </div>
-
-
-
-
                     </div>
-
-
-
-
 
                     <!---Add mixologist-->
                     <div id="add-mixologist-container" style="display:none">
@@ -1461,18 +952,6 @@ padding:8px;
                                 </div>
                             </label>
 
-                            <!--          
- <div class="space-bottom">        
-          <input type="checkbox" id="toggle" value="0">
-<label for="toggle"></label>
-
-<div id="wrapper" class="open">
-  <iframe src="https://akm-saiful-hoque.com/test-html-php/wedlog/assets/doc/LW-Styling-Packages.pdf" width="100%" height="400">
-
-</iframe>
-</div>
-</div> 
--->
                             <input type="radio" name="level-of-styling" value="4000" id="moderate-styling">
                             <label for="moderate-styling" class="space-bottom">
                                 <div class="opt-box-center">
@@ -1487,20 +966,6 @@ padding:8px;
                                     </div>
                                 </div>
                             </label>
-
-                            <!--          
-<div class="space-bottom">        
-          <input type="checkbox" id="toggle-2" value="0">
-<label for="toggle-2"></label>
-
-<div id="wrapper-2" class="open-2">
-  <iframe src="https://akm-saiful-hoque.com/test-html-php/wedlog/assets/doc/LW-Styling-Packages.pdf" width="100%" height="400">
-
-</iframe>
-</div>
-</div> 
-
--->
 
                             <input type="radio" name="level-of-styling" value="6000" id="execptional-styling">
                             <label for="execptional-styling" class="space-bottom">
@@ -1517,22 +982,6 @@ padding:8px;
                                 </div>
                             </label>
 
-                            <!--
-          
-<div class="space-bottom">        
-          <input type="checkbox" id="toggle-3" value="0">
-<label for="toggle-3"></label>
-
-<div id="wrapper-3" class="open-3">
-  <iframe src="https://akm-saiful-hoque.com/test-html-php/wedlog/assets/doc/LW-Styling-Packages.pdf" width="100%" height="400">
-
-</iframe>
-</div>
-</div> 
-
--->
-
-
                             <input type="radio" name="level-of-styling" value="8000" id="luxurious-styling">
                             <label for="luxurious-styling" class="space-bottom">
                                 <div class="opt-box-center">
@@ -1547,24 +996,6 @@ padding:8px;
                                     </div>
                                 </div>
                             </label>
-
-                            <!--
-  
-<div class="space-bottom">        
-          <input type="checkbox" id="toggle-4" value="0">
-<label for="toggle-4"></label>
-
-<div id="wrapper-4" class="open-4">
-  <iframe src="https://akm-saiful-hoque.com/test-html-php/wedlog/assets/doc/LW-Styling-Packages.pdf" width="100%" height="400">
-
-</iframe>
-</div>
-</div> 
-
--->
-
-
-
                         </div>
                     </div>
 
@@ -1587,21 +1018,6 @@ padding:8px;
                                 </div>
                             </label>
 
-                            <!--
-
-<div class="space-bottom">        
-          <input type="checkbox" id="toggle-5" value="0">
-<label for="toggle-5"></label>
-
-<div id="wrapper-5" class="open-5">
-  <iframe src="https://akm-saiful-hoque.com/test-html-php/wedlog/assets/doc/LW-Styling-Packages.pdf" width="100%" height="400">
-
-</iframe>
-</div>
-</div> 
-
--->
-
                             <input type="radio" name="fr-level-of-styling" value="6500" id="fr-moderate-styling">
                             <label for="fr-moderate-styling" class="space-bottom">
                                 <div class="opt-box-center">
@@ -1615,21 +1031,6 @@ padding:8px;
                                     </div>
                                 </div>
                             </label>
-
-                            <!--
-          
-<div class="space-bottom">        
-          <input type="checkbox" id="toggle-6" value="0">
-<label for="toggle-6"></label>
-
-<div id="wrapper-6" class="open-6">
-  <iframe src="https://akm-saiful-hoque.com/test-html-php/wedlog/assets/doc/LW-Styling-Packages.pdf" width="100%" height="400">
-
-</iframe>
-</div>
-</div> 
-        
--->
 
                             <input type="radio" name="fr-level-of-styling" value="8500" id="fr-execptional-styling">
                             <label for="fr-execptional-styling">
@@ -1645,22 +1046,6 @@ padding:8px;
                                 </div>
                             </label>
 
-                            <!--
-          
-<div class="space-bottom">        
-          <input type="checkbox" id="toggle-7" value="0">
-<label for="toggle-7"></label>
-
-<div id="wrapper-7" class="open-7">
-  <iframe src="https://akm-saiful-hoque.com/test-html-php/wedlog/assets/doc/LW-Styling-Packages.pdf" width="100%" height="400">
-
-</iframe>
-</div>
-</div>  
-
--->
-
-
                             <input type="radio" name="fr-level-of-styling" value="12500" id="fr-luxurious-styling">
                             <label for="fr-luxurious-styling" class="space-bottom">
                                 <div class="opt-box-center">
@@ -1674,23 +1059,6 @@ padding:8px;
                                     </div>
                                 </div>
                             </label>
-
-
-                            <!--
-          
-<div class="space-bottom">        
-          <input type="checkbox" id="toggle-8" value="0">
-<label for="toggle-8"></label>
-
-<div id="wrapper-8" class="open-8">
-  <iframe src="https://akm-saiful-hoque.com/test-html-php/wedlog/assets/doc/LW-Styling-Packages.pdf" width="100%" height="400">
-
-</iframe>
-</div>
-</div>          
-       
--->
-
                         </div>
                     </div>
 
@@ -1698,8 +1066,6 @@ padding:8px;
                     <!-- DIY styling -->
                     <div id="diy-styling-container" style="display:none">
                         <div class="calc-inner-2" id="results">
-
-
                             <label style="border:0;" class="space-bottom" for="fr-basic-styling">
                                 <div class="opt-box-center">
                                     <div style="display: block;">
@@ -1713,22 +1079,6 @@ padding:8px;
                                     </div>
                                 </div>
                             </label>
-
-                            <!--          
-          
-<div class="space-bottom">        
-          <input type="checkbox" id="toggle-9" value="0">
-<label for="toggle-9"></label>
-
-<div id="wrapper-9" class="open-9">
-  <iframe src="https://akm-saiful-hoque.com/test-html-php/wedlog/assets/doc/LW-Styling-Packages.pdf" width="100%" height="400">
-
-</iframe>
-</div>
-</div> 
-
--->
-
                         </div>
                     </div>
 
@@ -1782,22 +1132,6 @@ padding:8px;
                             <h2>Do you need videography Services?</h2>
 
 
-
-                            <input type="radio" name="videography-services" value="0" id="free-videography">
-                            <label class="space-bottom" for="free-videography">
-                                <div class="opt-box-center">
-                                    <div style="display: block;">
-                                        <img class="video-icon" src="assets/imgs/6-hours.png">
-                                    </div>
-                                    <div class="rept-text">
-                                        <h3>Free Videographer for 6-Hour Videography </h3>
-                                        <p><i>Price: $0</i></p>
-                                        <p>1 Min Teaser | 3 Min Highlight</p>
-                                        <p>Free Offer Expires in: </p>
-                                        <p style="color:red; font-size:24px;" id="demo"></p>
-                                    </div>
-                                </div>
-                            </label>
                             <input type="radio" name="videography-services" value="0" id="no-videography">
                             <label class="space-bottom" for="no-videography">
                                 <div class="opt-box-center">
@@ -1812,24 +1146,28 @@ padding:8px;
                                 </div>
                             </label>
 
-                            <!---
-        
-        <input type="radio" name="videography-services" value="2000" id="6-hour-videography" >
-        <label class="space-bottom" for="6-hour-videography">
-          <div class="opt-box-center">
-            <div style="display: block;">
-              <img class="video-icon" src="assets/imgs/6-hours.png">
-            </div>
-            <div class="rept-text">
-              <h3>6-Hour Videography</h3>
-              <p>1 Min Teaser | 3 Min Highlight</p>
-            </div>
-          </div>
-        </label>
-        
-        --->
+                            <input type="radio" name="videography-services" value="2000" id="free-videography">
+                            <label class="space-bottom" for="free-videography">
+                                <div class="opt-box-center">
+                                    <div style="display: block;">
+                                        <img class="video-icon" src="assets/imgs/6-hours.png">
+                                    </div>
+                                    <div class="rept-text">
+                                        <h3>6-Hour Videography </h3>
+                                        <p><i>Price: $2000</i></p>
+                                        <p>1 Min Teaser | 3 Min Highlight</p>
+                                        <!--<p style="margin: 0; padding: 0;">Free Offer Expires in: </p>
+                                        <div id="countdown" style="color:red; font-size:22px;">
+                                            <span id="days">0</span> Days
+                                            <span id="hours">0</span> :
+                                            <span id="minutes">0</span> :
+                                            <span id="seconds">0</span>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </label>
 
-                            <input type="radio" name="videography-services" value="400" id="8-hour-videography">
+                            <input type="radio" name="videography-services" value="2600" id="8-hour-videography">
                             <label class="space-bottom" for="8-hour-videography">
                                 <div class="opt-box-center">
                                     <div style="display: block;">
@@ -1837,12 +1175,12 @@ padding:8px;
                                     </div>
                                     <div class="rept-text">
                                         <h3>8-Hour Videography</h3>
-                                        <p><i>Price: $400</i></p>
+                                        <p><i>Price: $2600</i></p>
                                         <p>1 Min Teaser | 5 Min Highlight | Speeches Film</p>
                                     </div>
                                 </div>
                             </label>
-                            <input type="radio" name="videography-services" value="800" id="10-hour-videography">
+                            <input type="radio" name="videography-services" value="3200" id="10-hour-videography">
                             <label class="space-bottom" for="10-hour-videography">
                                 <div class="opt-box-center">
                                     <div style="display: block;">
@@ -1850,7 +1188,7 @@ padding:8px;
                                     </div>
                                     <div class="rept-text">
                                         <h3>10-Hour Videography</h3>
-                                        <p><i>Price: $800</i></p>
+                                        <p><i>Price: $3200</i></p>
                                         <p>1 Min Teaser | 5 Min Highlight | Speeches Film | Ceremony Film</p>
                                     </div>
                                 </div>
@@ -1920,8 +1258,7 @@ padding:8px;
                                     <div class="rept-text">
                                         <h3>10-Hour Photography</h3>
                                         <p><i>Price: $2400</i></p>
-                                        <p>Consultation | 1 Photographer | Sneak Peak, Edited, Retouched Photos | 1
-                                            Canvas</p>
+                                        <p>Consultation | 1 Photographer | Sneak Peak, Edited, Retouched Photos</p>
                                     </div>
                                 </div>
                             </label>
@@ -1995,8 +1332,26 @@ padding:8px;
                                         onclick="weddingdatef()" required>
                                 </div>
                             </div>
-
-
+                            <div style="display: flex;margin-bottom: 10px;">
+                                <div style="width: 35%;">
+                                    <p>How did you hear about us?*</p>
+                                </div>
+                                <div style="width: 65%;display: inherit;">
+                                    <!-- <input class="guest-number-input" type="text" name="phone" id="phone"
+                                        onclick="weddingdatef()" required> -->
+                                        <select style="width: 100%; height: 57px; padding: 20px;" name="hear_about_us" id="hear_about_us" required>
+                                            <option value="">Select an option</option>
+                                            <option value="Google">Google</option>
+                                            <option value="Facebook">Facebook</option>
+                                            <option value="Instagram">Instagram</option>
+                                            <option value="TikTok">TikTok</option>
+                                            <option value="Bus Advertisement">Bus Advertisement</option>
+                                            <option value="Word of Mouth">Word of Mouth</option>
+                                            <option value="Bridal Forum">Bridal Forum</option>
+                                            <option value="Vendor Referral">Vendor Referral</option>
+                                        </select>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -2107,7 +1462,9 @@ padding:8px;
                                     <td>
                                         <p id="st-reception-type-lbl"></p>
                                     </td>
-                                    <td><p id="canape-price">-</p></td>
+                                    <td>
+                                        <p id="canape-price">-</p>
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>Total Guests:</td>
@@ -2186,11 +1543,11 @@ padding:8px;
                                 <tr>
                                     <td>Tea and Coffee</td>
                                     <td>
-                                        <p id="st-os-tea-and-coffeel-lbl"></p>
+                                        <p id="st-os-tea-and-coffee-lbl"></p>
                                     </td>
                                     <td>
                                         <div id="price2" class="alert alert-info mt-3">
-                                            <p id="st-os-tea-and-coffeel-price">-</p>
+                                            <p id="st-os-tea-and-coffee-price">-</p>
                                         </div>
                                     </td>
                                 </tr>
@@ -2202,6 +1559,61 @@ padding:8px;
                                     <td>
                                         <div id="price2" class="alert alert-info mt-3">
                                             <p id="st-os-3d-styling-tool-price">-</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Audio Guestbook</td>
+                                    <td>
+                                        <p id="st-os-audio-guest-book-lbl"></p>
+                                    </td>
+                                    <td>
+                                        <div id="price2" class="alert alert-info mt-3">
+                                            <p id="st-os-audio-guest-book-price">-</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>House DJ</td>
+                                    <td>
+                                        <p id="st-os-house-dj-lbl"></p>
+                                    </td>
+                                    <td>
+                                        <div id="price2" class="alert alert-info mt-3">
+                                            <p id="st-os-house-dj-price">-</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Furniture Comfort Package</td>
+                                    <td>
+                                        <p id="st-os-furniture-comfort-package-lbl"></p>
+                                    </td>
+                                    <td>
+                                        <div id="price2" class="alert alert-info mt-3">
+                                            <p id="st-os-furniture-comfort-package-price">-</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Content Creator</td>
+                                    <td>
+                                        <p id="st-os-content-creator-lbl"></p>
+                                    </td>
+                                    <td>
+                                        <div id="price2" class="alert alert-info mt-3">
+                                            <p id="st-os-content-creator-price">-</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>On-the-day music coordinator</td>
+                                    <td>
+                                        <p id="st-os-on-day-music-coordinator-lbl"></p>
+                                    </td>
+                                    <td>
+                                        <div id="price2" class="alert alert-info mt-3">
+                                            <p id="st-os-on-day-music-coordinator-price">-</p>
                                         </div>
                                     </td>
                                 </tr>
@@ -2274,11 +1686,50 @@ padding:8px;
                                     <td style="font-weight: 800;">Total</td>
                                     <td>-</td>
                                     <td style="font-weight: 800;">
-                                        <div id="price" class="alert alert-info mt-3">
-                                            <p> </p> $<span>0</span>
+                                        <div id="price" class="alert alert-info">
+                                            <p> $<span>0</span></p>
                                         </div>
                                     </td>
                                 </tr>
+
+                                <tr>
+                                    <td style="font-weight: 800;">Black Friday Price</td>
+                                    <td>-</td>
+                                    <td style="font-weight: 800;">
+                                        <div id="black-friday-price" class="alert alert-info">
+                                            <p> $<span>0</span></p>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- <tr>
+                                    <td style="font-weight: 800;">Cleaning Charge</td>
+                                    <td>-</td>
+                                    <td style="font-weight: 800;">
+                                        <div id="cleaning-charge" class="alert alert-info mt-3">
+                                            <p>$<span>250</span></p>
+                                        </div>
+                                    </td>
+                                </tr> -->
+                                <tr style="display: none;">
+                                    <td style="font-weight: 800;">Discount</td>
+                                    <td>-</td>
+                                    <td style="font-weight: 800;">
+                                        <div id="discountprice" class="alert alert-info">
+                                            <p> $<span id="discount-element">-</span></p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="display: none;">
+                                    <td style="font-weight: 800;">Net Total</td>
+                                    <td>-</td>
+                                    <td style="font-weight: 800;">
+                                        <div id="grandprice" class="alert alert-info">
+                                            <p> $<span id="grant-total-element">0</span></p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
                                 <tr>
                                     <td style="font-weight: 800;">Deposit Amount</td>
                                     <td>-</td>
@@ -2336,14 +1787,14 @@ padding:8px;
                         </div>
 
                         <div class="summary-inner-bg">
-
+                            
                             <div style="text-transform: uppercase;">
                                 <p style="font-family: Poppins-light;">Total</p>
                             </div>
 
                             <div style="font-size: 40px;font-weight: 800;margin-bottom: 10px;">
                                 <h2 style="margin: 0; margin: 0;">
-                                    <div id="price" class="alert alert-info mt-3"> $<span>0</span></div>
+                                    <div id="gtprice" class="alert alert-info mt-3"> $<span>0</span></div>
                                 </h2>
                             </div>
 
@@ -2399,7 +1850,7 @@ padding:8px;
 
                     <div id="pay-in-full-and-save-container" style="display:block">
                         <div class="calc-inner-1" id="results">
-                            <h2>Pay in Full and Save 10%</h2>
+                            <h2>Pay in Full and receive an ADDITIONAL 10% OFF</h2>
 
 
 
@@ -2494,6 +1945,7 @@ padding:8px;
     <script src="https://code.jquery.com/jquery.js"></script>
     <!-- calc -->
     <script src="js/calc.js"></script>
+    <script src="js/timer.js"></script>
 
 
 
@@ -2519,6 +1971,7 @@ padding:8px;
     </script>
 
     <script>
+
         var currentTab = 0; // Current tab is set to be the first tab (0)
         showTab(currentTab); // Display the current tab
 
@@ -2568,6 +2021,12 @@ padding:8px;
             }
             // Increase or decrease the current tab by 1:
             currentTab = currentTab + n;
+            
+            if(currentTab == 2){
+                $("#total-black-friday-counter").css("display", "block");
+            } else {
+                $("#total-black-friday-counter").css("display", "none");
+            }
             // if you have reached the end of the form...
             if (currentTab >= x.length) {
                 // Update hidden inputs from display elements before submission
@@ -2671,70 +2130,6 @@ padding:8px;
     </script>
 
 
-
-    <script>
-        // Set the date we're counting down to
-
-        let cddate = new Date();
-
-        let cdlastDay = new Date(cddate.getFullYear(), cddate.getMonth() + 1, 0);
-
-        var countDownDate = new Date(cdlastDay).getTime();
-
-        // Update the count down every 1 second
-        var x = setInterval(function () {
-
-            // Get today's date and time
-            var now = new Date().getTime();
-
-            // Find the distance between now and the count down date
-            var distance = countDownDate - now;
-
-            // Time calculations for days, hours, minutes and seconds
-            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            // Display the result in the element with id="demo"
-            document.getElementById("demo").innerHTML = days + "d " + hours + "h "
-                + minutes + "m " + seconds + "s ";
-
-            // If the count down is finished, write some text
-            if (distance < 0) {
-                clearInterval(x);
-                document.getElementById("demo").innerHTML = "EXPIRED";
-            }
-        }, 1000);
-    </script>
-
-
-
-    <script>
-
-        function countanm() {
-            const counters = document.querySelectorAll(".count");
-            const speed = 100;
-
-            counters.forEach((head - lt - container) => {
-                const updateCount = () => {
-                    const target = parseInt(15000);
-                    const count = parseInt(+head - lt - container.innerText);
-                    const increment = Math.trunc(target / speed);
-                    //console.log(increment);
-
-                    if (count < target) {
-                        head - lt - container.innerText = count + increment;
-                        setTimeout(updateCount, 1);
-                    } else {
-                        count.innerText = target;
-                    }
-                };
-                updateCount();
-            });
-
-        }
-    </script>
 
     <script>
         function vcode_update2() {

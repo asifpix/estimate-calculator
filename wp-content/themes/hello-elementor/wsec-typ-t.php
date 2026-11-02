@@ -68,68 +68,6 @@ $byo_alcohol = sanitize_text_field($_POST["byo-alcohol"]);
 $message = '<html><body>';
 $message .= '<h1>Your provided information is:</h1>';
 
-/*    
-        $message .= sanitize_text_field($_POST["venue-type"]);
-        $message .= "[=venue-type==]";        
-        $message .= sanitize_text_field($_POST["byo-alcohol"]);
-        $message .= "[=byo-alcohol==]";        
-        $message .= sanitize_text_field($_POST["videobooth"]);
-        $message .= "[=videobooth==]";
-        $message .= sanitize_text_field($_POST["mc"]);
-        $message .= "[=mc==]";        
-        $message .= sanitize_text_field($_POST["photobooth"]);
-        $message .= "[=photobooth==]";        
-        $message .= sanitize_text_field($_POST["house-celebrant"]);
-        $message .= "[=house-celebrant==]";        
-        $message .= sanitize_text_field($_POST["teaser"]);
-        $message .= "[=teaser==]";        
-        $message .= sanitize_text_field($_POST["champagne-tower"]);
-        $message .= "[=champagne-tower==]";        
-        $message .= sanitize_text_field($_POST["wedding-rehearsal"]);
-        $message .= "[=wedding-rehearsal==]";        
-        $message .= sanitize_text_field($_POST["level-of-styling"]);
-        $message .= "[=level-of-styling==]";        
-        $message .= sanitize_text_field($_POST["videography-services"]);
-        $message .= "[=videography-services==]";        
-        $message .= sanitize_text_field($_POST["photography-services"]);
-        $message .= "[=photography-services==]";
-        $message .= sanitize_text_field($_POST["first-couple"]);
-        $message .= "[=first-couple==]";
-        $message .= sanitize_text_field($_POST["second-couple"]);
-        $message .= "[=second-couple==]";        
-        $message .= sanitize_text_field($_POST["contact-method"]); 
-        $message .= "[=contact-method==]";        
-        $message .= sanitize_text_field($_POST["we-are"]); 
-        $message .= "[=we-are==]";        
-        $message .= sanitize_text_field($_POST["wedding-date"]); 
-        $message .= "[=wedding-date==]";        
-        $message .= sanitize_text_field($_POST["deposit-date"]);
-        $message .= "[=deposit-date==]";        
-        $message .= sanitize_text_field($_POST["wedding-date-name"]);
-        $message .= "[===]";        
-        $message .= sanitize_text_field($_POST["deposit-date-name"]); 
-        $message .= "[===]";        
-        $message .= sanitize_text_field($_POST["numberofadult-name"]);
-        $message .= "[===]";        
-        $message .= sanitize_text_field($_POST["numberofchildren-name"]);
-        $message .= "[===]";        
-        $message .= sanitize_text_field($_POST["numberofinfant-name"]); 
-        $message .= "[===]";        
-        //$message = sanitize_textarea_field($_POST["cf-message"]);
-        
-        
-        */
-
-
-////   Email  template starts
-
-
-
-// $message .= '<h1>Your provided information is:</h1>';
-
-// $message .= sanitize_text_field($_POST["wedding-date"]);
-
-
 $message .= '<div class="summary-inner-1">
       <h2>Summary</h2>
       <table style="width:100%;">
@@ -208,108 +146,65 @@ $message .= '</p></td>
           <td><p id="st-reception-type-price">';
 
 $message .= sanitize_text_field($_POST["total-reception-children-price-h"]);
-$message .= '</p></td>
-        </tr>        
-        
-                
-        <tr>
-          <td><b>Optional Addons</b></td>
-          <td><p id="st-optional-services-lbl">';
-
-//$message .= sanitize_text_field($_POST["optional-addon-h"]);
-
-$message .= '</p></td>
-          <td><div id="price2" class="alert alert-info mt-3"><p>';
-
-//$message .= sanitize_text_field($_POST["total-price2-e-h"]);
-
-$message .= '</p></div></td>
-        </tr>
-        
- 
- 
-        
-        
-         
-         
-         <tr>
-          <td>Photobooth </td>
-          <td><p id="st-optional-services-lbl">';
-
-//$message .= sanitize_text_field($_POST["optional-addon-h"]);
-
-$message .= '</p></td>
-          <td><div id="price2" class="alert alert-info mt-3"><p>';
-
+$message .= '</p></td></tr>';
+// Optional Addons
+$message .= '<tr><td><b>Optional Addons</b></td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
+$message .= '</p></div></td></tr>';
+// Photobooth
+$message .= '<tr><td>Photobooth </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
 $message .= sanitize_text_field($_POST["os-photobooth-price-h"]);
-
-$message .= '</p></div></td>
-         </tr>
-         
-         
-         <tr>
-          <td>Champagne Tower </td>
-          <td><p id="st-optional-services-lbl">';
-
-//$message .= sanitize_text_field($_POST["optional-addon-h"]);
-
-$message .= '</p></td>
-          <td><div id="price2" class="alert alert-info mt-3"><p>';
-
+$message .= '</p></div></td></tr>';
+// Champagne Tower
+$message .= '<tr><td>Champagne Tower </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
 $message .= sanitize_text_field($_POST["os-champagne-tower-price-h"]);
-
-$message .= '</p></div></td>
-         </tr>
-         <tr>
-          <td>Wedding Rehearsal </td>
-          <td><p id="st-optional-services-lbl">';
-
-//$message .= sanitize_text_field($_POST["optional-addon-h"]);
-
-$message .= '</p></td>
-          <td><div id="price2" class="alert alert-info mt-3"><p>';
-
+$message .= '</p></div></td></tr>';
+// Wedding Rehearsal
+$message .= '<tr><td>Wedding Rehearsal </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
 $message .= sanitize_text_field($_POST["os-wedding-rehearsal-price-h"]);
-
-$message .= '</p></div></td>
-         </tr>
-         <tr>
-          <td>Tea and Coffee </td>
-          <td><p id="st-optional-services-lbl">';
-
-//$message .= sanitize_text_field($_POST["optional-addon-h"]);
-
-$message .= '</p></td>
-          <td><div id="price2" class="alert alert-info mt-3"><p>';
-
+$message .= '</p></div></td></tr>';
+// Tea and Coffee
+$message .= '<tr><td>Tea and Coffee </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
 $message .= sanitize_text_field($_POST["os-tea-and-coffee-price-h"]);
-
-$message .= '</p></div></td>
-         </tr>
-         
-         
-         <tr>
-          <td>3D Styling Tool </td>
-          <td><p id="st-optional-services-lbl">';
-
-//$message .= sanitize_text_field($_POST["optional-addon-h"]);
-
-$message .= '</p></td>
-          <td><div id="price2" class="alert alert-info mt-3"><p>';
-
+$message .= '</p></div></td></tr>';
+// 3D Styling Tool
+$message .= '<tr><td>3D Styling Tool </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
 $message .= sanitize_text_field($_POST["os-3d-styling-tool-price-h"]);
+$message .= '</p></div></td></tr>';
+// audio guestbook
+$message .= '<tr><td>Audio Guestbook </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
+$message .= sanitize_text_field($_POST["os-audio-guest-book-price-h"]);
+$message .= '</p></div></td></tr>';
+// House DJ
+$message .= '<tr><td>House DJ </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
+$message .= sanitize_text_field($_POST["os-house-dj-price-h"]);
+$message .= '</p></div></td></tr>';
+// Furniture Comfort Package
+$message .= '<tr><td>Furniture Comfort Package </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
+$message .= sanitize_text_field($_POST["os-furniture-comfort-package-price-h"]);
+$message .= '</p></div></td></tr>';
+// Content Creator
+$message .= '<tr><td>Content Creator </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
+$message .= sanitize_text_field($_POST["os-content-creator-price-h"]);
+$message .= '</p></div></td></tr>';
+// On-Day Music Coordinator
+$message .= '<tr><td>On-The-Day Music Coordinator </td><td><p id="st-optional-services-lbl">';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
+$message .= sanitize_text_field($_POST["os-on-day-music-coordinator-price-h"]);
+$message .= '</p></div></td></tr>';
 
-$message .= '</p></div></td>
-         </tr>         
-        
-        <tr>
-          <td>BYO Alcohol</td>
-          <td><p id="st-optional-services-lbl">';
-
+$message .= '<tr><td>BYO Alcohol </td><td><p id="st-optional-services-lbl">';
 $message .= sanitize_text_field($_POST["byo-alcohol-yn-h"]);
-
-$message .= '</p></td>
-          <td><div id="price2" class="alert alert-info mt-3"><p>';
+$message .= '</p></td><td><div id="price2" class="alert alert-info mt-3"><p>';
 $message .= "$";
 $message .= sanitize_text_field($_POST["byo-alcohol-yn-price-h"]);
 
@@ -400,10 +295,37 @@ $message .= '</p></td>
         <tr>
           <td style="font-weight: 800;">Total</td>
           <td>-</td>
-          <td style="font-weight: 800;"><div id="price" class="alert alert-info mt-3"><p>';
+          <td style="font-weight: 800;"><div id="price" class="alert alert-info mt-3"><p>$';
 
 $message .= sanitize_text_field($_POST["total-price-e-h"]);
+/*
+$message .= '</p></td>
+        </tr>
+        <tr>
+          <td style="font-weight: 800;">Cleaning Charge</td>
+          <td>-</td>
+          <td style="font-weight: 800;"><div id="price" class="alert alert-info mt-3"><p>$';
 
+$message .= sanitize_text_field($_POST["cleaning-charge-e-h"]);
+*/
+$message .= '</p></td>
+        </tr>
+        <tr>
+          <td style="font-weight: 800;">Black Friday Price</td>
+          <td>-</td>
+          <td style="font-weight: 800;"><div id="price" class="alert alert-info mt-3"><p>$';
+
+$message .= sanitize_text_field($_POST["discount-price-e-h"]);
+/*
+$message .= '</p></td>
+        </tr>
+        <tr>
+          <td style="font-weight: 800;">Net Total</td>
+          <td>-</td>
+          <td style="font-weight: 800;"><div id="price" class="alert alert-info mt-3"><p>$';
+
+$message .= sanitize_text_field($_POST["gt-price-e-h"]);
+*/
 
 $message .= '</p> </div></td>
         </tr>
@@ -566,6 +488,19 @@ $message .= '</p>
 
 
 $message .= sanitize_text_field($_POST["phone"]);
+$message .= '</p>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+               <p id="30d">How did you hear about us?</p>
+          </td>
+          <td>
+               <p id="st-hear-about-us">';
+
+
+$message .= sanitize_text_field($_POST["hear_about_us"]);
 
 
 $message .= '</p>
